@@ -31,6 +31,8 @@ body {
     height: 100%;
 }
 
+/* Верхняя панель */
+
 .game-header,
 .game-controls {
     position: absolute;
@@ -42,25 +44,44 @@ body {
 .game-header {
     top: 25px;
     left: 30px;
+    padding: 15px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: rgba(15, 22, 17, 0.55);
+    backdrop-filter: blur(12px);
 }
 
 .game-header h1 {
-    margin: 0;
-    font-size: 28px;
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 800;
     letter-spacing: 4px;
 }
 
 .game-header span {
-    font-size: 11px;
+    color: #c5d6b5;
+    font-size: 10px;
     letter-spacing: 3px;
 }
+
+/* Подсказки */
 
 .game-controls {
     bottom: 25px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 12px;
+    padding: 12px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 30px;
+    background: rgba(15, 22, 17, 0.7);
+    backdrop-filter: blur(12px);
+    color: #e7eadf;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
 }
+
+/* Карточка персонажа */
 
 .character-info {
     position: absolute;
@@ -74,4 +95,38 @@ body {
     background: rgba(15, 20, 17, 0.9);
     border: 1px solid #52634f;
     border-radius: 12px;
+    backdrop-filter: blur(14px);
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 600px) {
+    .game-header {
+        top: 14px;
+        left: 14px;
+        padding: 11px 14px;
+    }
+
+    .game-header h1 {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
+    .game-header span {
+        font-size: 8px;
+    }
+
+    .game-controls {
+        bottom: 16px;
+        max-width: calc(100% - 24px);
+        padding: 10px 15px;
+        font-size: 9px;
+        letter-spacing: 0.7px;
+        text-align: center;
+    }
+
+    .character-info {
+        right: 12px;
+        width: min(280px, calc(100% - 24px));
+    }
 }

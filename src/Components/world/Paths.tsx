@@ -215,6 +215,25 @@ export default function Paths() {
         </mesh>
       ))}
 
+      {/* Ответвление к Sahur Zone */}
+<mesh
+  rotation={[-Math.PI / 2, 0, 0]}
+  position={[-3, 0.005, 30]}
+  receiveShadow
+>
+  <planeGeometry args={[6.6, 5.6]} />
+  <meshStandardMaterial color="#88775d" roughness={1} />
+</mesh>
+
+<mesh
+  rotation={[-Math.PI / 2, 0, 0]}
+  position={[-3, 0.018, 30]}
+  receiveShadow
+>
+  <planeGeometry args={[6, 5]} />
+  <meshStandardMaterial color="#b9a27d" roughness={1} />
+</mesh>
+
       {/* Каменная окантовка */}
       {stones.map((stone) => (
         <Stone key={stone.id} stone={stone} />

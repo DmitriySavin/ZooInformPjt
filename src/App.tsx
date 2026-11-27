@@ -2,7 +2,7 @@
 import { useCallback, useState } from "react";
 
 import World from "./Components/world/World";
-import MiniMap from "../src/Components/ui/miniMap/MiniMap";
+import MiniMap from "./Components/ui/miniMap/MiniMap";
 import { characters } from "./data/characters";
 
 import "./App.css";
@@ -17,7 +17,10 @@ export default function App() {
     useState<number | null>(null);
 
   const [playerPosition, setPlayerPosition] =
-    useState<PlayerPosition>({ x: 0, z: 10 });
+    useState<PlayerPosition>({
+      x: 0,
+      z: 10,
+    });
 
   const handlePlayerPositionChange = useCallback(
     (position: PlayerPosition) => {
@@ -34,7 +37,9 @@ export default function App() {
     <main className="game">
       <World
         onCharacterSelect={setSelectedCharacter}
-        onPlayerPositionChange={handlePlayerPositionChange}
+        onPlayerPositionChange={
+          handlePlayerPositionChange
+        }
       />
 
       <header className="game-header">
@@ -43,7 +48,7 @@ export default function App() {
       </header>
 
       <div className="game-controls">
-        WASD — MOVE | MOUSE — LOOK AROUND
+        DRAG MOUSE — LOOK AROUND | CLICK ARROWS — MOVE
       </div>
 
       <MiniMap playerPosition={playerPosition} />
@@ -54,7 +59,9 @@ export default function App() {
           <p>{character.description}</p>
           <span>{character.rarity}</span>
 
-          <button onClick={() => setSelectedCharacter(null)}>
+          <button
+            onClick={() => setSelectedCharacter(null)}
+          >
             CLOSE
           </button>
         </div>

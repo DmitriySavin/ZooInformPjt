@@ -39,36 +39,64 @@ function createPositions(
 
       const z = minZ + random() * (maxZ - minZ);
       const scale = 0.75 + random() * 0.65;
-
-      // Учитываем реальные габариты объекта.
       const radius = footprint * scale;
 
-      // Главная дорожка: X = 0, ширина 5.
-      const onMainPath = Math.abs(x) < 2.5 + radius + 0.35;
+      // Главная дорожка.
+      const onMainPath =
+        Math.abs(x) < 2.5 + radius + 0.5;
 
-      // Поперечные дорожки: Z = -15 и Z = 15.
+      // Поперечные дорожки.
       const onCrossPath =
-        Math.abs(z + 15) < 2.5 + radius + 0.35 ||
-        Math.abs(z - 15) < 2.5 + radius + 0.35;
+        Math.abs(z + 15) < 2.5 + radius + 0.5 ||
+        Math.abs(z - 15) < 2.5 + radius + 0.5;
 
-      // Не размещаем декорации внутри первого вольера.
-      const overlapsEnclosure =
+      // Ответвление к Sahur.
+      const onSahurPath =
+        x > -6.5 - radius &&
+        x < 0.5 + radius &&
+        Math.abs(z - 30) < 2.5 + radius;
+
+      // Tralalero.
+      const tralalero =
         x + radius > 5.5 &&
         x - radius < 18.5 &&
         z + radius > -6.5 &&
         z - radius < 6.5;
 
-      // Оставляем свободным подход ко входу.
-      const blocksEntrance =
+      // Desert.
+      const desert =
+        x + radius > -18.5 &&
+        x - radius < -5.5 &&
+        z + radius > -6.5 &&
+        z - radius < 6.5;
+
+      // Sahur.
+      const sahur =
+        x + radius > -18.5 &&
+        x - radius < -5.5 &&
+        z + radius > 23.5 &&
+        z - radius < 36.5;
+
+      // Подходы ко входам.
+      const blocksTralaleroEntrance =
         x + radius > 3 &&
         x - radius < 8 &&
+        Math.abs(z) < 4.5 + radius;
+
+      const blocksDesertEntrance =
+        x + radius > -8 &&
+        x - radius < -3 &&
         Math.abs(z) < 4.5 + radius;
 
       if (
         onMainPath ||
         onCrossPath ||
-        overlapsEnclosure ||
-        blocksEntrance
+        onSahurPath ||
+        tralalero ||
+        desert ||
+        sahur ||
+        blocksTralaleroEntrance ||
+        blocksDesertEntrance
       ) {
         continue;
       }
@@ -84,9 +112,7 @@ function createPositions(
       break;
     }
 
-    if (object) {
-      objects.push(object);
-    }
+    if (object) objects.push(object);
   }
 
   return objects;
@@ -97,15 +123,15 @@ export function createEnvironmentLayout() {
 
   return {
     trees: createPositions(
-      34, 12, 34, -65, 25, 1.65, random
+      42, 12, 39, -75, 55, 1.8, random
     ),
 
     bushes: createPositions(
-      38, 7, 30, -65, 25, 1.1, random
+      48, 7, 34, -75, 55, 1.1, random
     ),
 
     rocks: createPositions(
-      28, 6, 32, -65, 25, 0.55, random
+      38, 6, 36, -75, 55, 0.65, random
     ),
   };
 }

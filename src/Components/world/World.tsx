@@ -1,10 +1,12 @@
 
 import { useRef } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
-  PointerLockControls,
-  Sky,
-} from "@react-three/drei";
+  Canvas,
+  useFrame,
+  useThree,
+} from "@react-three/fiber";
+
+import { Sky } from "@react-three/drei";
 
 import Player from "./Player";
 import Paths from "./Paths";
@@ -12,6 +14,7 @@ import Enclosure from "./Enclosure";
 import DesertEnclosure from "./DesertEnclosure";
 import Ground from "./Ground";
 import Environment from "./Environment";
+import SahurEnclosure from "./Zones/SahurEnclosure";
 
 interface PlayerPosition {
   x: number;
@@ -20,23 +23,28 @@ interface PlayerPosition {
 
 interface WorldProps {
   onCharacterSelect: (id: number) => void;
-  onPlayerPositionChange: (position: PlayerPosition) => void;
+  onPlayerPositionChange: (
+    position: PlayerPosition
+  ) => void;
 }
 
 function PlayerPositionReporter({
   onPositionChange,
 }: {
-  onPositionChange: (position: PlayerPosition) => void;
+  onPositionChange: (
+    position: PlayerPosition
+  ) => void;
 }) {
   const { camera } = useThree();
 
   const elapsed = useRef(0);
-  const lastPosition = useRef<PlayerPosition | null>(null);
+  const lastPosition = useRef<PlayerPosition | null>(
+    null
+  );
 
   useFrame((_, delta) => {
     elapsed.current += delta;
 
-    // Обновляем координаты 10 раз в секунду
     if (elapsed.current < 0.1) return;
 
     elapsed.current = 0;
@@ -48,9 +56,13 @@ function PlayerPositionReporter({
 
     if (
       previous === null ||
-      Math.hypot(x - previous.x, z - previous.z) > 0.15
+      Math.hypot(
+        x - previous.x,
+        z - previous.z
+      ) > 0.15
     ) {
       lastPosition.current = { x, z };
+
       onPositionChange({ x, z });
     }
   });
@@ -62,13 +74,12 @@ export default function World({
   onCharacterSelect,
   onPlayerPositionChange,
 }: WorldProps) {
-  // Оставляем существующий интерфейс World.
   void onCharacterSelect;
 
   return (
     <Canvas
       shadows
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       camera={{
         position: [0, 2, 10],
         fov: 75,
@@ -83,14 +94,17 @@ export default function World({
       <fog attach="fog" args={["#c5d5bd", 45, 125]} />
 
       <ambientLight intensity={0.3} />
-      <hemisphereLight args={["#e5f1ff", "#596c42", 0.85]} />
+
+      <hemisphereLight
+        args={["#e5f1ff", "#596c42", 0.85]}
+      />
 
       <directionalLight
         position={[-25, 35, 15]}
         intensity={2.1}
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-left={-65}
         shadow-camera-right={65}
         shadow-camera-top={65}
@@ -112,8 +126,8 @@ export default function World({
 
       <Enclosure />
       <DesertEnclosure />
-
-      <PointerLockControls />
+      <SahurEnclosure />
+      
       <Player />
 
       <PlayerPositionReporter

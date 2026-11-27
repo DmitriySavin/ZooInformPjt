@@ -1,48 +1,32 @@
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import {
+  Color,
+  DodecahedronGeometry,
+  IcosahedronGeometry,
+  MeshStandardMaterial,
+  Object3D,
+} from "three";
+import type { InstancedMesh } from "three";
+
 import { createEnvironmentLayout } from "./environmentLayout";
-
-function Tree({ scale = 1 }: { scale?: number }) {
-  return (
-    <group scale={scale}>
-      <mesh position={[0, 1.25, 0]} castShadow receiveShadow>
-        <cylinderGeometry args={[0.18, 0.32, 2.5, 7]} />
-        <meshStandardMaterial color="#63442c" roughness={1} />
-      </mesh>
-
-      <mesh position={[0, 2.7, 0]} castShadow>
-        <coneGeometry args={[1.55, 2.7, 7]} />
-        <meshStandardMaterial color="#315f35" roughness={1} />
-      </mesh>
-
-      <mesh position={[0, 3.65, 0]} castShadow>
-        <coneGeometry args={[1.2, 2.5, 7]} />
-        <meshStandardMaterial color="#3d7540" roughness={1} />
-      </mesh>
-
-      <mesh position={[0, 4.5, 0]} castShadow>
-        <coneGeometry args={[0.8, 2, 7]} />
-        <meshStandardMaterial color="#4b8046" roughness={1} />
-      </mesh>
-    </group>
-  );
-}
+import Trees from "./Trees";
 
 function Bush({ scale = 1 }: { scale?: number }) {
   return (
     <group scale={scale}>
-      <mesh position={[-0.35, 0.45, 0]} castShadow>
-        <dodecahedronGeometry args={[0.65, 1]} />
+      <mesh position={[-0.35, 0.45, 0]}>
+        <dodecahedronGeometry args={[0.65, 0]} />
         <meshStandardMaterial color="#416d39" roughness={1} />
       </mesh>
 
-      <mesh position={[0.3, 0.4, 0.1]} castShadow>
-        <dodecahedronGeometry args={[0.55, 1]} />
+      <mesh position={[0.3, 0.4, 0.1]}>
+        <dodecahedronGeometry args={[0.55, 0]} />
         <meshStandardMaterial color="#527d40" roughness={1} />
       </mesh>
 
-      <mesh position={[0, 0.65, -0.3]} castShadow>
-        <dodecahedronGeometry args={[0.48, 1]} />
+      <mesh position={[0, 0.65, -0.3]}>
+        <dodecahedronGeometry args={[0.48, 0]} />
         <meshStandardMaterial color="#63894a" roughness={1} />
       </mesh>
     </group>
@@ -55,12 +39,118 @@ function Rock({ scale = 1 }: { scale?: number }) {
       scale={scale}
       rotation={[0.2, 0.5, 0.1]}
       position={[0, 0.25, 0]}
-      castShadow
-      receiveShadow
     >
       <dodecahedronGeometry args={[0.55, 0]} />
       <meshStandardMaterial color="#77786c" roughness={1} />
     </mesh>
+  );
+}
+
+// Кольцо скал вокруг всей карты.
+const HILL_COUNT = 48;
+const HILL_RADIUS = 105;
+
+const hillPositions = Array.from(
+  { length: HILL_COUNT },
+  (_, i) => {
+    const angle = (i / HILL_COUNT) * Math.PI * 2;
+
+    const random = (seed: number) => {
+      const value =
+        Math.sin(seed * 127.1 + 311.7) * 43758.5453;
+
+      return value - Math.floor(value);
+    };
+
+    const radius =
+      HILL_RADIUS + (random(i + 1) - 0.5) * 3;
+
+    const colors = [
+      "#77766f",
+      "#898176",
+      "#716e68",
+      "#9a8a77",
+      "#666965",
+      "#827b70",
+    ];
+
+    return {
+      x: Math.cos(angle) * radius,
+      z: Math.sin(angle) * radius,
+      rotation: Math.PI / 2 - angle,
+      width: 18 + random(i + 10) * 7,
+      height: 19 + random(i + 20) * 15,
+      depth: 25 + random(i + 30) * 9,
+      color: colors[i % colors.length],
+    };
+  }
+);
+
+function DistantHills() {
+  const hillsRef = useRef<InstancedMesh>(null);
+
+  const geometry = useMemo(
+    () => new IcosahedronGeometry(1, 1),
+    []
+  );
+
+  const material = useMemo(
+    () =>
+      new MeshStandardMaterial({
+        color: "#ffffff",
+        roughness: 1,
+        metalness: 0,
+        flatShading: true,
+      }),
+    []
+  );
+
+  useEffect(() => {
+    const mesh = hillsRef.current;
+    if (!mesh) return;
+
+    const dummy = new Object3D();
+
+    hillPositions.forEach((hill, index) => {
+      dummy.position.set(
+        hill.x,
+        hill.height * 0.43,
+        hill.z
+      );
+
+      dummy.rotation.set(
+        0,
+        hill.rotation,
+        0
+      );
+
+      dummy.scale.set(
+        hill.width,
+        hill.height,
+        hill.depth
+      );
+
+      dummy.updateMatrix();
+
+      mesh.setMatrixAt(index, dummy.matrix);
+      mesh.setColorAt(index, new Color(hill.color));
+    });
+
+    mesh.instanceMatrix.needsUpdate = true;
+
+    if (mesh.instanceColor) {
+      mesh.instanceColor.needsUpdate = true;
+    }
+
+    mesh.computeBoundingSphere();
+  }, []);
+
+  return (
+    <instancedMesh
+      ref={hillsRef}
+      args={[geometry, material, HILL_COUNT]}
+      frustumCulled
+    />
   );
 }
 
@@ -72,16 +162,11 @@ export default function Environment() {
 
   return (
     <group>
+      {/* Кольцо дальних скал */}
+      <DistantHills />
+
       {/* Деревья */}
-      {trees.map((tree) => (
-        <group
-          key={`tree-${tree.id}`}
-          position={[tree.x, 0, tree.z]}
-          rotation={[0, tree.rotation, 0]}
-        >
-          <Tree scale={tree.scale} />
-        </group>
-      ))}
+      <Trees trees={trees} />
 
       {/* Кусты */}
       {bushes.map((bush) => (
