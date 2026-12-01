@@ -1,0 +1,248 @@
+
+import { useMemo } from "react";
+
+interface StoneData {
+  id: number;
+  x: number;
+  z: number;
+  scale: number;
+  rotation: number;
+  color: string;
+}
+
+function createStones(): StoneData[] {
+  let seed = 4812;
+
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  const stones: StoneData[] = [];
+
+  const colors = [
+    "#827b69",
+    "#a49a83",
+    "#6f7063",
+    "#b1a58c",
+    "#77786c",
+  ];
+
+  // Каменная окантовка главной дорожки.
+  for (let i = 0; i < 44; i++) {
+    const z = -47 + i * 2.15;
+
+    for (const side of [-1, 1]) {
+      stones.push({
+        id: stones.length,
+        x: side * (2.8 + random() * 0.18),
+        z: z + (random() - 0.5) * 0.5,
+        scale: 0.65 + random() * 0.65,
+        rotation: random() * Math.PI,
+        color: colors[Math.floor(random() * colors.length)],
+      });
+    }
+  }
+
+  // Каменная окантовка поперечных дорожек.
+  for (const centerZ of [-15, 15]) {
+    for (let i = 0; i < 22; i++) {
+      const x = -23 + i * 2.15;
+
+      for (const side of [-1, 1]) {
+        stones.push({
+          id: stones.length,
+          x: x + (random() - 0.5) * 0.5,
+          z: centerZ + side * (2.8 + random() * 0.18),
+          scale: 0.65 + random() * 0.65,
+          rotation: random() * Math.PI,
+          color: colors[Math.floor(random() * colors.length)],
+        });
+      }
+    }
+  }
+
+  return stones;
+}
+
+interface GravelData {
+  id: number;
+  x: number;
+  z: number;
+  scale: number;
+  rotation: number;
+  color: string;
+}
+
+function createGravel(): GravelData[] {
+  let seed = 9912;
+
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+
+  const gravel: GravelData[] = [];
+
+  const colors = [
+    "#c2ad8b",
+    "#aa9879",
+    "#d0bb98",
+    "#96866d",
+    "#b5a183",
+  ];
+
+  // Мелкие камешки непосредственно на поверхности дорожек.
+  for (let i = 0; i < 100; i++) {
+    const vertical = random() > 0.5;
+
+    gravel.push({
+      id: i,
+      x: vertical
+        ? (random() - 0.5) * 4.3
+        : (random() - 0.5) * 48,
+      z: vertical
+        ? -48 + random() * 96
+        : (random() > 0.5 ? -15 : 15) + (random() - 0.5) * 4.3,
+      scale: 0.045 + random() * 0.075,
+      rotation: random() * Math.PI,
+      color: colors[Math.floor(random() * colors.length)],
+    });
+  }
+
+  return gravel;
+}
+
+function Stone({ stone }: { stone: StoneData }) {
+  return (
+    <mesh
+      position={[stone.x, 0.045, stone.z]}
+      rotation={[0, stone.rotation, 0]}
+      scale={[
+        stone.scale,
+        0.22 * stone.scale,
+        stone.scale * 0.8,
+      ]}
+      castShadow
+      receiveShadow
+    >
+      <dodecahedronGeometry args={[0.35, 0]} />
+      <meshStandardMaterial
+        color={stone.color}
+        roughness={1}
+      />
+    </mesh>
+  );
+}
+
+function Gravel({ item }: { item: GravelData }) {
+  return (
+    <mesh
+      position={[item.x, 0.025, item.z]}
+      rotation={[-Math.PI / 2, 0, item.rotation]}
+      scale={[item.scale * 1.8, item.scale, 1]}
+    >
+      <circleGeometry args={[1, 6]} />
+      <meshStandardMaterial
+        color={item.color}
+        roughness={1}
+      />
+    </mesh>
+  );
+}
+
+export default function Paths() {
+  const stones = useMemo(() => createStones(), []);
+  const gravel = useMemo(() => createGravel(), []);
+
+  return (
+    <group>
+      {/* Небольшое основание под дорожками */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -0.005, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[5.6, 100]} />
+        <meshStandardMaterial
+          color="#88775d"
+          roughness={1}
+        />
+      </mesh>
+
+      {/* Главная дорожка */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.012, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[5, 100]} />
+        <meshStandardMaterial
+          color="#b9a27d"
+          roughness={1}
+        />
+      </mesh>
+
+      {/* Основание поперечных дорожек */}
+      {[-15, 15].map((z) => (
+        <mesh
+          key={`base-${z}`}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, 0.005, z]}
+          receiveShadow
+        >
+          <planeGeometry args={[50.6, 5.6]} />
+          <meshStandardMaterial
+            color="#88775d"
+            roughness={1}
+          />
+        </mesh>
+      ))}
+
+      {/* Поперечные дорожки */}
+      {[-15, 15].map((z) => (
+        <mesh
+          key={`path-${z}`}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, 0.018, z]}
+          receiveShadow
+        >
+          <planeGeometry args={[50, 5]} />
+          <meshStandardMaterial
+            color="#b9a27d"
+            roughness={1}
+          />
+        </mesh>
+      ))}
+
+      {/* Ответвление к Sahur Zone */}
+<mesh
+  rotation={[-Math.PI / 2, 0, 0]}
+  position={[-3, 0.005, 30]}
+  receiveShadow
+>
+  <planeGeometry args={[6.6, 5.6]} />
+  <meshStandardMaterial color="#88775d" roughness={1} />
+</mesh>
+
+<mesh
+  rotation={[-Math.PI / 2, 0, 0]}
+  position={[-3, 0.018, 30]}
+  receiveShadow
+>
+  <planeGeometry args={[6, 5]} />
+  <meshStandardMaterial color="#b9a27d" roughness={1} />
+</mesh>
+
+      {/* Каменная окантовка */}
+      {stones.map((stone) => (
+        <Stone key={stone.id} stone={stone} />
+      ))}
+
+      {/* Мелкая галька */}
+      {gravel.map((item) => (
+        <Gravel key={item.id} item={item} />
+      ))}
+    </group>
+  );
+}

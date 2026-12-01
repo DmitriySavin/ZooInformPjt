@@ -1,0 +1,31 @@
+import type { Character } from "../Components/types";
+
+export const characters: Character[] = [
+  {
+    id: 1,
+    name: "Tralalero Tralala",
+    description: "The legendary ocean creature.",
+    rarity: "Legendary",
+    model: "/models/characters/tralalero.glb",
+    position: [8, 0, -8],
+    zone: "Ocean Zone",
+  },
+  {
+    id: 2,
+    name: "Bombardiro Crocodilo",
+    description: "A mysterious creature of the desert.",
+    rarity: "Epic",
+    model: "/models/characters/bombardiro.glb",
+    position: [-12, 0, -10],
+    zone: "Desert Zone",
+  },
+  {
+    id: 3,
+    name: "Tung Tung Tung Sahur",
+    description: "A strange forest resident.",
+    rarity: "Rare",
+    model: "/models/characters/tung.glb",
+    position: [0, 0, -20],
+    zone: "Jungle Zone",
+  },
+];
