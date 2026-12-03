@@ -3,6 +3,10 @@ import { useCallback, useState } from "react";
 
 import World from "./Components/world/World";
 import MiniMap from "./Components/ui/miniMap/MiniMap";
+import {
+  QUICK_TRAVEL_DESTINATIONS,
+  type TravelRequest,
+} from "./Components/world/navigationGraph";
 import { characters } from "./data/characters";
 
 import "./App.css";
@@ -22,12 +26,22 @@ export default function App() {
       z: 10,
     });
 
+  const [travelRequest, setTravelRequest] =
+    useState<TravelRequest | null>(null);
+
   const handlePlayerPositionChange = useCallback(
     (position: PlayerPosition) => {
       setPlayerPosition(position);
     },
     []
   );
+
+  const handleQuickTravel = useCallback((destination: TravelRequest) => {
+    setTravelRequest({
+      nodeId: destination.nodeId,
+      yaw: destination.yaw,
+    });
+  }, []);
 
   const character = characters.find(
     (item) => item.id === selectedCharacter
@@ -40,6 +54,7 @@ export default function App() {
         onPlayerPositionChange={
           handlePlayerPositionChange
         }
+        travelRequest={travelRequest}
       />
 
       <header className="game-header">
@@ -50,6 +65,21 @@ export default function App() {
       <div className="game-controls">
         DRAG MOUSE — LOOK AROUND | CLICK ARROWS — MOVE
       </div>
+
+      <nav className="quick-travel" aria-label="Quick travel between enclosures">
+        <span className="quick-travel-title">QUICK TRAVEL</span>
+        <div className="quick-travel-buttons">
+          {QUICK_TRAVEL_DESTINATIONS.map((destination) => (
+            <button
+              key={destination.id}
+              type="button"
+              onClick={() => handleQuickTravel(destination)}
+            >
+              {destination.label}
+            </button>
+          ))}
+        </div>
+      </nav>
 
       <MiniMap playerPosition={playerPosition} />
 

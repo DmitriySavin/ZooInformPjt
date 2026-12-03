@@ -7,7 +7,6 @@ import {
   Shape,
   ShapeGeometry,
   ExtrudeGeometry,
-  SphereGeometry,
   type Group,
 } from "three";
 

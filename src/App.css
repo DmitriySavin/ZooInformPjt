@@ -81,8 +81,52 @@ body {
     white-space: nowrap;
 }
 
-/* Карточка персонажа */
+.quick-travel {
+    position: absolute;
+    z-index: 20;
+    bottom: 24px;
+    left: 24px;
+    display: grid;
+    gap: 9px;
+    padding: 12px;
+    border: 1px solid rgba(206, 224, 179, 0.22);
+    border-radius: 14px;
+    background: rgba(17, 24, 19, 0.88);
+    backdrop-filter: blur(12px);
+    color: #f0f2e7;
+}
 
+.quick-travel-title {
+    color: #c5d6b5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.quick-travel-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.quick-travel button {
+    padding: 8px 10px;
+    border: 1px solid rgba(206, 224, 179, 0.25);
+    border-radius: 8px;
+    background: rgba(197, 214, 181, 0.1);
+    color: #f0f2e7;
+    cursor: pointer;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.quick-travel button:hover {
+    border-color: #c5d6b5;
+    background: rgba(197, 214, 181, 0.22);
+}
+
+/* Карточка персонажа */
 .character-info {
     position: absolute;
     z-index: 3;
@@ -123,6 +167,24 @@ body {
         font-size: 9px;
         letter-spacing: 0.7px;
         text-align: center;
+    }
+
+    .quick-travel {
+        bottom: 78px;
+        left: 12px;
+        gap: 7px;
+        padding: 9px;
+    }
+
+    .quick-travel-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        gap: 4px;
+    }
+
+    .quick-travel button {
+        padding: 7px 8px;
+        font-size: 8px;
     }
 
     .character-info {
