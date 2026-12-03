@@ -72,7 +72,7 @@ createLine(mainPath);
 
 // Поперечные дорожки.
 // Точки x=0 соединяют их с главной дорожкой.
-for (const z of [-15, 15]) {
+for (const z of [-30, -15, 15]) {
   createLine([
     [-25, z],
     [-15, z],
@@ -84,6 +84,16 @@ for (const z of [-15, 15]) {
   ]);
 }
 
+// Расширяем SOUTH PATH до прямых подходов к новым вольерам.
+createLine([
+  [-30, 15],
+  [-25, 15],
+]);
+createLine([
+  [25, 15],
+  [30, 15],
+]);
+
 // Подход к Tralalero Zone.
 createLine([
   [0, 0],
@@ -93,7 +103,7 @@ createLine([
   [9.5, 0],
 ]);
 
-// Подход к Desert Zone.
+// Подход к Brr Brr Patapim.
 createLine([
   [0, 0],
   [-3, 0],
@@ -109,7 +119,30 @@ createLine([
   [-5, 30],
   [-7.5, 30],
   [-9.5, 30],
-  [-12, 27],
+]);
+
+// Подход к вольеру Бомбардиро.
+createLine([
+  [0, 30],
+  [3, 30],
+  [5, 30],
+  [7.5, 30],
+  [9.5, 30],
+]);
+
+// Отдельные дорожки от SOUTH PATH к новым крайним вольерам.
+createLine([
+  [-30, 15],
+  [-30, 20],
+  [-30, 24],
+  [-30, 28],
+]);
+
+createLine([
+  [30, 15],
+  [30, 20],
+  [30, 24],
+  [30, 28],
 ]);
 
 export const navigationNodes = Array.from(nodes.values());
@@ -119,3 +152,59 @@ export const navigationNodeMap = Object.fromEntries(
 ) as Record<string, NavigationNode>;
 
 export const START_NODE_ID = getId(0, 10);
+
+export interface TravelRequest {
+  nodeId: string;
+  yaw: number;
+}
+
+export const QUICK_TRAVEL_DESTINATIONS = [
+  {
+    id: "tralelero",
+    label: "Tralelero",
+    nodeId: getId(5, 0),
+    yaw: -Math.PI / 2,
+  },
+  {
+    id: "patapim",
+    label: "Brr Brr Patapim",
+    nodeId: getId(-5, 0),
+    yaw: Math.PI / 2,
+  },
+  {
+    id: "sahur",
+    label: "Sahur",
+    nodeId: getId(-5, 30),
+    yaw: Math.PI / 2,
+  },
+  {
+    id: "trippi-troppi",
+    label: "Trippi Troppi",
+    nodeId: getId(-30, 20),
+    yaw: Math.PI,
+  },
+  {
+    id: "lirili-larila",
+    label: "Lirili Larila",
+    nodeId: getId(30, 20),
+    yaw: Math.PI,
+  },
+  {
+    id: "chimpanzini",
+    label: "Chimpanzini",
+    nodeId: getId(-5, -30),
+    yaw: Math.PI / 2,
+  },
+  {
+    id: "balerino",
+    label: "Balerino",
+    nodeId: getId(5, -30),
+    yaw: -Math.PI / 2,
+  },
+  {
+    id: "bombardino",
+    label: "Bombardiro",
+    nodeId: getId(0, 30),
+    yaw: -Math.PI / 2,
+  },
+];

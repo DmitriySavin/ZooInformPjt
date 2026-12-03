@@ -12,9 +12,15 @@ import Player from "./Player";
 import Paths from "./Paths";
 import Enclosure from "./Enclosure";
 import DesertEnclosure from "./DesertEnclosure";
+import BombardiroEnclosure from "./Zones/BombardiroEnclosure";
+import BombardiroFlight from "./BombardiroFlight";
 import Ground from "./Ground";
 import Environment from "./Environment";
 import SahurEnclosure from "./Zones/SahurEnclosure";
+import SideExhibits from "./Zones/SideExhibits";
+import ChimpanziniEnclosure from "./Zones/ChimpanziniEnclosure";
+import BalerinoEnclosure from "./Zones/BalerinoEnclosure";
+import type { TravelRequest } from "./navigationGraph";
 
 interface PlayerPosition {
   x: number;
@@ -26,6 +32,7 @@ interface WorldProps {
   onPlayerPositionChange: (
     position: PlayerPosition
   ) => void;
+  travelRequest: TravelRequest | null;
 }
 
 function PlayerPositionReporter({
@@ -73,6 +80,7 @@ function PlayerPositionReporter({
 export default function World({
   onCharacterSelect,
   onPlayerPositionChange,
+  travelRequest,
 }: WorldProps) {
   void onCharacterSelect;
 
@@ -127,8 +135,13 @@ export default function World({
       <Enclosure />
       <DesertEnclosure />
       <SahurEnclosure />
-      
-      <Player />
+      <SideExhibits />
+      <ChimpanziniEnclosure />
+      <BalerinoEnclosure />
+      <BombardiroEnclosure />
+      <BombardiroFlight />
+
+      <Player travelRequest={travelRequest} />
 
       <PlayerPositionReporter
         onPositionChange={onPlayerPositionChange}

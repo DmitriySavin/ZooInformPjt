@@ -1,6 +1,7 @@
 
 import { Text, Float } from "@react-three/drei";
 import TungTungSahurModel from "../../ui/CharactersModel/TungTungSahurModel";
+import SpijoniroGolubiroModel from "../../ui/CharactersModel/SpijoniroGolubiroModel";
 
 const wood = "#69452d";
 const darkWood = "#382719";
@@ -233,6 +234,13 @@ export default function SahurEnclosure() {
       {/* Фонари */}
       <Lamp position={[-7.2, 0, 26.5]} />
       <Lamp position={[-7.2, 0, 33.5]} />
+
+      <group
+        position={[-23, 0, 27.5]}
+        rotation={[0, 1.35, 0]}
+      >
+        <SpijoniroGolubiroModel />
+      </group>
     </group>
   );
 }
