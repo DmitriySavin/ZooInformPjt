@@ -91,6 +91,14 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
 
               <rect
                 x="0"
+                y="22.5"
+                width="240"
+                height="15"
+                fill="#b9a98b"
+              />
+
+              <rect
+                x="0"
                 y="67.5"
                 width="240"
                 height="15"
@@ -105,14 +113,43 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fill="#b9a98b"
               />
 
+              <rect
+                x="22.5"
+                y="172.5"
+                width="15"
+                height="31.5"
+                fill="#b9a98b"
+              />
+
+              <rect
+                x="202.5"
+                y="172.5"
+                width="15"
+                height="31.5"
+                fill="#b9a98b"
+              />
+
+              <rect
+                x="102"
+                y="202.5"
+                width="36"
+                height="15"
+                fill="#b9a98b"
+              />
+
               <path
                 d="
                   M112.5 0 V240
                   M127.5 0 V240
+                  M0 22.5 H240
+                  M0 37.5 H240
                   M0 67.5 H240
                   M0 82.5 H240
                   M0 157.5 H240
                   M0 172.5 H240
+                  M30 172.5 V204
+                  M210 172.5 V204
+                  M102 210 H138
                 "
                 stroke="#e2d1ae"
                 strokeWidth="0.8"
@@ -121,7 +158,57 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
               />
             </g>
 
-            {/* DESERT ZONE */}
+            {/* CHIMPANZINI BANANINI ZONE */}
+            <g>
+              <rect
+                x="66"
+                y="12"
+                width="36"
+                height="36"
+                rx="2"
+                fill="#a5a05c"
+                stroke="#493d25"
+                strokeWidth="2"
+              />
+
+              <text
+                x="84"
+                y="30"
+                textAnchor="middle"
+                fontSize="4.1"
+                fontWeight="bold"
+                fill="#f4e8c9"
+              >
+                CHIMPANZINI
+              </text>
+            </g>
+
+            {/* BALERINO CAPPUCINO ZONE */}
+            <g>
+              <rect
+                x="138"
+                y="12"
+                width="36"
+                height="36"
+                rx="2"
+                fill="#8a6c58"
+                stroke="#49301d"
+                strokeWidth="2"
+              />
+
+              <text
+                x="156"
+                y="30"
+                textAnchor="middle"
+                fontSize="4.3"
+                fontWeight="bold"
+                fill="#f4e8c9"
+              >
+                BALERINO
+              </text>
+            </g>
+
+            {/* BRR BRR PATAPIM ZONE */}
             <g>
               <rect
                 x="66"
@@ -164,11 +251,11 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 x="84"
                 y="117"
                 textAnchor="middle"
-                fontSize="5.5"
+                fontSize="4.3"
                 fontWeight="bold"
                 fill="#49301d"
               >
-                DESERT
+                BRR BRR
               </text>
 
               <text
@@ -178,7 +265,7 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fontSize="4"
                 fill="#49301d"
               >
-                ZONE
+                PATAPIM
               </text>
             </g>
 
@@ -241,6 +328,117 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fill="#243b25"
               >
                 ZONE
+              </text>
+            </g>
+
+            {/* SAHUR ZONE */}
+            <g>
+              <rect
+                x="66"
+                y="192"
+                width="36"
+                height="36"
+                rx="2"
+                fill="#657b49"
+                stroke="#344e32"
+                strokeWidth="2"
+              />
+
+              <text
+                x="84"
+                y="212"
+                textAnchor="middle"
+                fontSize="5.2"
+                fontWeight="bold"
+                fill="#f2e5c7"
+              >
+                SAHUR
+              </text>
+            </g>
+
+            {/* TRIPPI TROPPI ZONE */}
+            <g>
+              <rect
+                x="12"
+                y="192"
+                width="36"
+                height="36"
+                rx="2"
+                fill="#8a6c58"
+                stroke="#49301d"
+                strokeWidth="2"
+              />
+
+              <text
+                x="30"
+                y="208"
+                textAnchor="middle"
+                fontSize="3.8"
+                fontWeight="bold"
+                fill="#f4e8c9"
+              >
+                TRIPPI
+              </text>
+
+              <text
+                x="30"
+                y="215"
+                textAnchor="middle"
+                fontSize="3.8"
+                fontWeight="bold"
+                fill="#f4e8c9"
+              >
+                TROPPI
+              </text>
+            </g>
+
+            {/* BOMBARDIRO ZONE */}
+            <g>
+              <rect
+                x="138"
+                y="192"
+                width="36"
+                height="36"
+                rx="2"
+                fill="#7a8053"
+                stroke="#49301d"
+                strokeWidth="2"
+              />
+
+              <text
+                x="156"
+                y="212"
+                textAnchor="middle"
+                fontSize="4.3"
+                fontWeight="bold"
+                fill="#f4e8c9"
+              >
+                BOMBARDIRO
+              </text>
+            </g>
+
+            {/* LIRILI LARILA ZONE */}
+            <g>
+              <rect
+                x="192"
+                y="192"
+                width="36"
+                height="36"
+                rx="2"
+                fill="#657b49"
+                stroke="#344e32"
+                strokeWidth="2"
+              />
+
+              <text
+                x="210"
+                y="212"
+                textAnchor="middle"
+                fontSize="3.2"
+                fontWeight="bold"
+                fill="#f2e5c7"
+              >
+                LIRILI LARILA
               </text>
             </g>
 
