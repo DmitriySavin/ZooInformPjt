@@ -35,7 +35,23 @@ function isOnPath(x: number, z: number, margin = 0) {
     x < 0.5 + margin &&
     Math.abs(z - 30) < 2.5 + margin;
 
-  return mainPath || crossPath || sahurPath;
+  const trippiTroppiPath =
+    Math.abs(x + 30) < 2.5 + margin &&
+    z > 15 - margin &&
+    z < 28 + margin;
+
+  const comingSoonPath =
+    Math.abs(x - 30) < 2.5 + margin &&
+    z > 15 - margin &&
+    z < 28 + margin;
+
+  return (
+    mainPath ||
+    crossPath ||
+    sahurPath ||
+    trippiTroppiPath ||
+    comingSoonPath
+  );
 }
 
 function isInsideEnclosure(x: number, z: number) {
@@ -51,7 +67,15 @@ function isInsideEnclosure(x: number, z: number) {
     x >= -18.5 && x <= -5.5 &&
     z >= 23.5 && z <= 36.5;
 
-  return tralalero || desert || sahur;
+  const trippiTroppi =
+    x >= -36.5 && x <= -23.5 &&
+    z >= 23.5 && z <= 36.5;
+
+  const comingSoon =
+    x >= 23.5 && x <= 36.5 &&
+    z >= 23.5 && z <= 36.5;
+
+  return tralalero || desert || sahur || trippiTroppi || comingSoon;
 }
 
 function Terrain() {

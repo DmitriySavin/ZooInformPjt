@@ -1,0 +1,234 @@
+import { Suspense } from "react";
+import { Float, Text } from "@react-three/drei";
+import BalerinaCapuchinoModel from "../../ui/CharactersModel/BalerinaCapuchinoModel";
+import BombardiroWarningSign from "../BombardiroWarningSign";
+
+const wood = "#69452d";
+const darkWood = "#382719";
+
+function FencePost({
+  position,
+}: {
+  position: [number, number, number];
+}) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.85, 0]} castShadow>
+        <boxGeometry args={[0.38, 1.7, 0.38]} />
+        <meshStandardMaterial color={darkWood} roughness={0.9} />
+      </mesh>
+
+      <mesh position={[0, 1.75, 0]} castShadow>
+        <boxGeometry args={[0.5, 0.16, 0.5]} />
+        <meshStandardMaterial color="#a8794b" roughness={0.8} />
+      </mesh>
+    </group>
+  );
+}
+
+function FenceRail({
+  position,
+  size,
+}: {
+  position: [number, number, number];
+  size: [number, number, number];
+}) {
+  return (
+    <mesh position={position} castShadow receiveShadow>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={wood} roughness={0.95} />
+    </mesh>
+  );
+}
+
+function Entrance() {
+  return (
+    <group>
+      {[-2.5, 2.5].map((z) => (
+        <group key={z} position={[6, 0, -30 + z]}>
+          <mesh position={[0, 2, 0]} castShadow>
+            <boxGeometry args={[0.55, 4, 0.55]} />
+            <meshStandardMaterial color={darkWood} />
+          </mesh>
+
+          <mesh position={[0, 4.05, 0]} castShadow>
+            <boxGeometry args={[0.8, 0.2, 0.8]} />
+            <meshStandardMaterial color="#b58a55" />
+          </mesh>
+        </group>
+      ))}
+
+      <mesh position={[6, 4.2, -30]} castShadow>
+        <boxGeometry args={[0.65, 0.35, 5.8]} />
+        <meshStandardMaterial color={darkWood} />
+      </mesh>
+
+      <group position={[5.65, 3.45, -30]}>
+        <mesh>
+          <boxGeometry args={[0.25, 1, 5]} />
+          <meshStandardMaterial color={darkWood} roughness={0.8} />
+        </mesh>
+
+        <mesh position={[-0.14, 0, 0]}>
+          <boxGeometry args={[0.04, 0.86, 4.8]} />
+          <meshStandardMaterial color="#bd9159" />
+        </mesh>
+
+        <Text
+          position={[-0.17, 0.12, 0]}
+          rotation={[0, -Math.PI / 2, 0]}
+          fontSize={0.31}
+          maxWidth={4.6}
+          color="#ffe2a9"
+          outlineWidth={0.012}
+          outlineColor={darkWood}
+          anchorX="center"
+          anchorY="middle"
+        >
+          BALERINO CAPPUCINO
+        </Text>
+
+        <Text
+          position={[-0.18, -0.25, 0]}
+          rotation={[0, -Math.PI / 2, 0]}
+          fontSize={0.12}
+          color="#ffffff"
+          anchorX="center"
+          anchorY="middle"
+        >
+          BRAINROT EXHIBIT
+        </Text>
+      </group>
+    </group>
+  );
+}
+
+function Lamp({
+  position,
+}: {
+  position: [number, number, number];
+}) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 1.2, 0]} castShadow>
+        <cylinderGeometry args={[0.07, 0.11, 2.4, 8]} />
+        <meshStandardMaterial color="#30271e" />
+      </mesh>
+
+      <mesh position={[0, 2.45, 0]} castShadow>
+        <boxGeometry args={[0.48, 0.42, 0.48]} />
+        <meshStandardMaterial
+          color="#ffe0a0"
+          emissive="#ffad42"
+          emissiveIntensity={1.2}
+        />
+      </mesh>
+
+      <pointLight
+        position={[0, 2.45, 0]}
+        color="#ffbd67"
+        intensity={1.1}
+        distance={7}
+      />
+    </group>
+  );
+}
+
+export default function BalerinoEnclosure() {
+  return (
+    <group>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[12, 0.025, -30]}
+        receiveShadow
+      >
+        <planeGeometry args={[12, 12]} />
+        <meshStandardMaterial color="#657b49" roughness={1} />
+      </mesh>
+
+      {[6, 9, 12, 15, 18].map((x) => (
+        <FencePost key={`back-${x}`} position={[x, 0, -36]} />
+      ))}
+
+      {[6, 9, 12, 15, 18].map((x) => (
+        <FencePost key={`front-${x}`} position={[x, 0, -24]} />
+      ))}
+
+      {[-36, -33, -27, -24].map((z) => (
+        <FencePost key={`side-${z}`} position={[18, 0, z]} />
+      ))}
+
+      {[-36, -33, -27, -24].map((z) => (
+        <FencePost key={`entrance-${z}`} position={[6, 0, z]} />
+      ))}
+
+      {[0.55, 1.25].map((y) => (
+        <group key={y}>
+          <FenceRail
+            position={[12, y, -36]}
+            size={[12, 0.2, 0.22]}
+          />
+
+          <FenceRail
+            position={[12, y, -24]}
+            size={[12, 0.2, 0.22]}
+          />
+
+          <FenceRail
+            position={[18, y, -30]}
+            size={[0.22, 0.2, 12]}
+          />
+
+          <FenceRail
+            position={[6, y, -34.5]}
+            size={[0.22, 0.2, 3]}
+          />
+
+          <FenceRail
+            position={[6, y, -25.5]}
+            size={[0.22, 0.2, 3]}
+          />
+        </group>
+      ))}
+
+      <mesh position={[12, 0.25, -30]} castShadow>
+        <cylinderGeometry args={[1.8, 2.1, 0.5, 32]} />
+        <meshStandardMaterial color="#8b6842" roughness={0.8} />
+      </mesh>
+
+      <mesh position={[12, 0.52, -30]} castShadow>
+        <cylinderGeometry args={[1.65, 1.65, 0.08, 32]} />
+        <meshStandardMaterial color="#d4ad72" roughness={0.65} />
+      </mesh>
+
+      <Entrance />
+
+      <group position={[12, 0.57, -30]}>
+        <Float
+          speed={0.8}
+          rotationIntensity={0.025}
+          floatIntensity={0.035}
+        >
+          <BalerinaCapuchinoModel />
+        </Float>
+      </group>
+
+      <mesh position={[16.8, 0.45, -34]} castShadow>
+        <dodecahedronGeometry args={[0.55, 0]} />
+        <meshStandardMaterial color="#777365" roughness={1} />
+      </mesh>
+
+      <mesh position={[8, 0.4, -26]} castShadow>
+        <dodecahedronGeometry args={[0.48, 0]} />
+        <meshStandardMaterial color="#8b806b" roughness={1} />
+      </mesh>
+
+      <Lamp position={[7.2, 0, -33.5]} />
+      <Lamp position={[7.2, 0, -26.5]} />
+
+      <Suspense fallback={null}>
+        <BombardiroWarningSign position={[6.15, 0, -33.8]} />
+      </Suspense>
+    </group>
+  );
+}
