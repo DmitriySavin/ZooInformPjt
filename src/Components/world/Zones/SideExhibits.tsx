@@ -1,0 +1,278 @@
+import type { ReactNode } from "react";
+import { Float, Text } from "@react-three/drei";
+import LiriliLarilaModel from "../../ui/CharactersModel/LiriliLarilaModel";
+import TrippiTroppiModel from "../../ui/CharactersModel/TrippiTroppiModel";
+
+const wood = "#69452d";
+const darkWood = "#382719";
+const exhibitZ = 30;
+
+function FencePost({
+  position,
+}: {
+  position: [number, number, number];
+}) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.85, 0]} castShadow>
+        <boxGeometry args={[0.38, 1.7, 0.38]} />
+        <meshStandardMaterial color={darkWood} roughness={0.9} />
+      </mesh>
+
+      <mesh position={[0, 1.75, 0]} castShadow>
+        <boxGeometry args={[0.5, 0.16, 0.5]} />
+        <meshStandardMaterial color="#a8794b" roughness={0.8} />
+      </mesh>
+    </group>
+  );
+}
+
+function FenceRail({
+  position,
+  size,
+}: {
+  position: [number, number, number];
+  size: [number, number, number];
+}) {
+  return (
+    <mesh position={position} castShadow receiveShadow>
+      <boxGeometry args={size} />
+      <meshStandardMaterial color={wood} roughness={0.95} />
+    </mesh>
+  );
+}
+
+function Lamp({
+  position,
+}: {
+  position: [number, number, number];
+}) {
+  return (
+    <group position={position}>
+      <mesh position={[0, 1.2, 0]} castShadow>
+        <cylinderGeometry args={[0.07, 0.11, 2.4, 8]} />
+        <meshStandardMaterial color="#30271e" />
+      </mesh>
+
+      <mesh position={[0, 2.45, 0]} castShadow>
+        <boxGeometry args={[0.48, 0.42, 0.48]} />
+        <meshStandardMaterial
+          color="#ffe0a0"
+          emissive="#ffad42"
+          emissiveIntensity={1.2}
+        />
+      </mesh>
+
+      <pointLight
+        position={[0, 2.45, 0]}
+        color="#ffbd67"
+        intensity={1.1}
+        distance={7}
+      />
+    </group>
+  );
+}
+
+function ExhibitEnclosure({
+  centerX,
+  title,
+  subtitle,
+  platform = false,
+  children,
+}: {
+  centerX: number;
+  title: string;
+  subtitle: string;
+  platform?: boolean;
+  children?: ReactNode;
+}) {
+  const entranceZ = exhibitZ - 6;
+
+  return (
+    <group>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[centerX, 0.025, exhibitZ]}
+        receiveShadow
+      >
+        <planeGeometry args={[12, 12]} />
+        <meshStandardMaterial color="#657b49" roughness={1} />
+      </mesh>
+
+      {[-6, -3, 0, 3, 6].map((offset) => (
+        <group key={`end-${offset}`}>
+          <FencePost
+            position={[centerX + offset, 0, exhibitZ + 6]}
+          />
+        </group>
+      ))}
+
+      {[-6, -3, 3, 6].map((offset) => (
+        <FencePost
+          key={`front-${offset}`}
+          position={[centerX + offset, 0, entranceZ]}
+        />
+      ))}
+
+      {[-6, -3, 3, 6].map((offset) => (
+        <group key={`side-${offset}`}>
+          <FencePost
+            position={[centerX - 6, 0, exhibitZ + offset]}
+          />
+          <FencePost
+            position={[centerX + 6, 0, exhibitZ + offset]}
+          />
+        </group>
+      ))}
+
+      {[0.55, 1.25].map((y) => (
+        <group key={y}>
+          <FenceRail
+            position={[centerX - 4.5, y, entranceZ]}
+            size={[3, 0.2, 0.22]}
+          />
+          <FenceRail
+            position={[centerX + 4.5, y, entranceZ]}
+            size={[3, 0.2, 0.22]}
+          />
+          <FenceRail
+            position={[centerX, y, exhibitZ + 6]}
+            size={[12, 0.2, 0.22]}
+          />
+          <FenceRail
+            position={[centerX - 6, y, exhibitZ]}
+            size={[0.22, 0.2, 12]}
+          />
+          <FenceRail
+            position={[centerX + 6, y, exhibitZ]}
+            size={[0.22, 0.2, 12]}
+          />
+        </group>
+      ))}
+
+      {[centerX - 2.5, centerX + 2.5].map((x) => (
+        <group key={`arch-${x}`} position={[x, 0, entranceZ]}>
+          <mesh position={[0, 2, 0]} castShadow>
+            <boxGeometry args={[0.55, 4, 0.55]} />
+            <meshStandardMaterial color={darkWood} />
+          </mesh>
+
+          <mesh position={[0, 4.05, 0]} castShadow>
+            <boxGeometry args={[0.8, 0.2, 0.8]} />
+            <meshStandardMaterial color="#b58a55" />
+          </mesh>
+        </group>
+      ))}
+
+      <mesh position={[centerX, 4.2, entranceZ]} castShadow>
+        <boxGeometry args={[5.8, 0.35, 0.65]} />
+        <meshStandardMaterial color={darkWood} />
+      </mesh>
+
+      <group position={[centerX, 3.45, entranceZ - 0.35]}>
+        <mesh>
+          <boxGeometry args={[5, 1, 0.25]} />
+          <meshStandardMaterial color={darkWood} roughness={0.8} />
+        </mesh>
+
+        <mesh position={[0, 0, -0.14]}>
+          <boxGeometry args={[4.8, 0.86, 0.04]} />
+          <meshStandardMaterial color="#bd9159" />
+        </mesh>
+
+        <Text
+          position={[0, 0.12, -0.17]}
+          rotation={[0, Math.PI, 0]}
+          fontSize={0.31}
+          maxWidth={4.6}
+          color="#ffe2a9"
+          outlineWidth={0.012}
+          outlineColor={darkWood}
+          anchorX="center"
+          anchorY="middle"
+        >
+          {title}
+        </Text>
+
+        <Text
+          position={[0, -0.25, -0.18]}
+          rotation={[0, Math.PI, 0]}
+          fontSize={0.12}
+          color="#ffffff"
+          anchorX="center"
+          anchorY="middle"
+        >
+          {subtitle}
+        </Text>
+      </group>
+
+      {platform && (
+        <>
+          <mesh position={[centerX, 0.25, exhibitZ]} castShadow>
+            <cylinderGeometry args={[1.8, 2.1, 0.5, 32]} />
+            <meshStandardMaterial color="#8b6842" roughness={0.8} />
+          </mesh>
+
+          <mesh position={[centerX, 0.52, exhibitZ]} castShadow>
+            <cylinderGeometry args={[1.65, 1.65, 0.08, 32]} />
+            <meshStandardMaterial color="#d4ad72" roughness={0.65} />
+          </mesh>
+        </>
+      )}
+
+      {children && (
+        <group position={[centerX, platform ? 0.57 : 0.025, exhibitZ]}>
+          {children}
+        </group>
+      )}
+
+      <mesh
+        position={[centerX - 4, 0.45, exhibitZ + 4]}
+        castShadow
+      >
+        <dodecahedronGeometry args={[0.55, 0]} />
+        <meshStandardMaterial color="#777365" roughness={1} />
+      </mesh>
+
+      <mesh
+        position={[centerX + 4, 0.4, exhibitZ + 4]}
+        castShadow
+      >
+        <dodecahedronGeometry args={[0.48, 0]} />
+        <meshStandardMaterial color="#8b806b" roughness={1} />
+      </mesh>
+
+      <Lamp position={[centerX - 4.8, 0, exhibitZ - 3.5]} />
+      <Lamp position={[centerX + 4.8, 0, exhibitZ - 3.5]} />
+    </group>
+  );
+}
+
+export default function SideExhibits() {
+  return (
+    <>
+      <ExhibitEnclosure
+        centerX={-30}
+        title="TRIPPI TROPPI"
+        subtitle="BRAINROT EXHIBIT"
+        platform
+      >
+        <Float
+          speed={0.8}
+          rotationIntensity={0.025}
+          floatIntensity={0.035}
+        >
+          <TrippiTroppiModel />
+        </Float>
+      </ExhibitEnclosure>
+
+      <ExhibitEnclosure
+        centerX={30}
+        title="LIRILI LARILA"
+        subtitle="BRAINROT EXHIBIT"
+      >
+        <LiriliLarilaModel />
+      </ExhibitEnclosure>
+    </>
+  );
+}

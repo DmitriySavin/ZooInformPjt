@@ -10,6 +10,8 @@ interface StoneData {
   color: string;
 }
 
+const CROSSROAD_ZS = [-30, -15, 15];
+
 function createStones(): StoneData[] {
   let seed = 4812;
 
@@ -45,7 +47,7 @@ function createStones(): StoneData[] {
   }
 
   // Каменная окантовка поперечных дорожек.
-  for (const centerZ of [-15, 15]) {
+  for (const centerZ of CROSSROAD_ZS) {
     for (let i = 0; i < 22; i++) {
       const x = -23 + i * 2.15;
 
@@ -103,7 +105,10 @@ function createGravel(): GravelData[] {
         : (random() - 0.5) * 48,
       z: vertical
         ? -48 + random() * 96
-        : (random() > 0.5 ? -15 : 15) + (random() - 0.5) * 4.3,
+        : CROSSROAD_ZS[
+            Math.floor(random() * CROSSROAD_ZS.length)
+          ] +
+          (random() - 0.5) * 4.3,
       scale: 0.045 + random() * 0.075,
       rotation: random() * Math.PI,
       color: colors[Math.floor(random() * colors.length)],
@@ -184,14 +189,14 @@ export default function Paths() {
       </mesh>
 
       {/* Основание поперечных дорожек */}
-      {[-15, 15].map((z) => (
+      {CROSSROAD_ZS.map((z) => (
         <mesh
           key={`base-${z}`}
           rotation={[-Math.PI / 2, 0, 0]}
           position={[0, 0.005, z]}
           receiveShadow
         >
-          <planeGeometry args={[50.6, 5.6]} />
+          <planeGeometry args={[z === 15 ? 65.6 : 50.6, 5.6]} />
           <meshStandardMaterial
             color="#88775d"
             roughness={1}
@@ -200,14 +205,14 @@ export default function Paths() {
       ))}
 
       {/* Поперечные дорожки */}
-      {[-15, 15].map((z) => (
+      {CROSSROAD_ZS.map((z) => (
         <mesh
           key={`path-${z}`}
           rotation={[-Math.PI / 2, 0, 0]}
           position={[0, 0.018, z]}
           receiveShadow
         >
-          <planeGeometry args={[50, 5]} />
+          <planeGeometry args={[z === 15 ? 65 : 50, 5]} />
           <meshStandardMaterial
             color="#b9a27d"
             roughness={1}
@@ -215,24 +220,28 @@ export default function Paths() {
         </mesh>
       ))}
 
-      {/* Ответвление к Sahur Zone */}
-<mesh
-  rotation={[-Math.PI / 2, 0, 0]}
-  position={[-3, 0.005, 30]}
-  receiveShadow
->
-  <planeGeometry args={[6.6, 5.6]} />
-  <meshStandardMaterial color="#88775d" roughness={1} />
-</mesh>
+      {/* Прямые подходы к южным входам новых вольеров */}
+      {[-30, 30].map((x) => (
+        <group key={x}>
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[x, 0.005, 22.75]}
+            receiveShadow
+          >
+            <planeGeometry args={[5.6, 11.1]} />
+            <meshStandardMaterial color="#88775d" roughness={1} />
+          </mesh>
 
-<mesh
-  rotation={[-Math.PI / 2, 0, 0]}
-  position={[-3, 0.018, 30]}
-  receiveShadow
->
-  <planeGeometry args={[6, 5]} />
-  <meshStandardMaterial color="#b9a27d" roughness={1} />
-</mesh>
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[x, 0.018, 22.75]}
+            receiveShadow
+          >
+            <planeGeometry args={[5, 10.5]} />
+            <meshStandardMaterial color="#b9a27d" roughness={1} />
+          </mesh>
+        </group>
+      ))}
 
       {/* Каменная окантовка */}
       {stones.map((stone) => (

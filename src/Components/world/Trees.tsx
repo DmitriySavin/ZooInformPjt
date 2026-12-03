@@ -64,7 +64,7 @@ export default function Trees({ trees }: TreesProps) {
     for (const tree of trees) {
       const scale = tree.scale;
 
-      for (const [index, item] of meshes.entries()) {
+      for (const item of meshes) {
         if (!item.ref) continue;
 
         dummy.position.set(
