@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import {
   Color,
-  DodecahedronGeometry,
   IcosahedronGeometry,
   MeshStandardMaterial,
   Object3D,
@@ -48,7 +47,7 @@ function Rock({ scale = 1 }: { scale?: number }) {
 
 // Кольцо скал вокруг всей карты.
 const HILL_COUNT = 48;
-const HILL_RADIUS = 105;
+const HILL_RADIUS = 90;
 
 const hillPositions = Array.from(
   { length: HILL_COUNT },
@@ -149,7 +148,7 @@ function DistantHills() {
     <instancedMesh
       ref={hillsRef}
       args={[geometry, material, HILL_COUNT]}
-      frustumCulled
+      frustumCulled={false}
     />
   );
 }

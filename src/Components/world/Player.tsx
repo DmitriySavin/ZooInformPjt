@@ -6,12 +6,21 @@ import type { ThreeEvent } from "@react-three/fiber";
 import {
   navigationNodeMap,
   START_NODE_ID,
+  type TravelRequest,
 } from "./navigationGraph";
 
 const CAMERA_HEIGHT = 2;
 const LOOK_SENSITIVITY = 0.004;
 const MAX_PITCH = Math.PI / 2.25;
 const MOVE_SPEED = 4.5;
+const HIDDEN_ARROW_DIRECTIONS = new Set([
+  "node_-5_-30->node_-15_-30",
+  "node_5_-30->node_15_-30",
+]);
+
+interface PlayerProps {
+  travelRequest: TravelRequest | null;
+}
 
 const arrowShape = new Shape();
 
@@ -95,7 +104,7 @@ function NavigationArrow({
   );
 }
 
-export default function Player() {
+export default function Player({ travelRequest }: PlayerProps) {
   const { camera, gl } = useThree();
 
   const [currentNodeId, setCurrentNodeId] = useState(
@@ -140,6 +149,24 @@ export default function Player() {
       node.z
     );
   };
+
+  useEffect(() => {
+    if (travelRequest === null) return;
+
+    const node = navigationNodeMap[travelRequest.nodeId];
+
+    if (!node) {
+      console.error(
+        `Unknown quick-travel destination: ${travelRequest.nodeId}`
+      );
+      return;
+    }
+
+    pendingNodeId.current = node.id;
+    targetPosition.current.set(node.x, CAMERA_HEIGHT, node.z);
+    yaw.current = travelRequest.yaw;
+    pitch.current = 0.18;
+  }, [travelRequest]);
 
   useEffect(() => {
     const canvas = gl.domElement;
@@ -250,38 +277,45 @@ export default function Player() {
 
   return (
     <group>
-      {currentNode.neighbors.map((neighborId) => {
-        const neighbor = navigationNodeMap[neighborId];
+      {currentNode.neighbors
+        .filter(
+          (neighborId) =>
+            !HIDDEN_ARROW_DIRECTIONS.has(
+              `${currentNodeId}->${neighborId}`
+            )
+        )
+        .map((neighborId) => {
+          const neighbor = navigationNodeMap[neighborId];
 
-        if (!neighbor) return null;
+          if (!neighbor) return null;
 
-        const dx = neighbor.x - currentNode.x;
-        const dz = neighbor.z - currentNode.z;
+          const dx = neighbor.x - currentNode.x;
+          const dz = neighbor.z - currentNode.z;
 
-        const distance = Math.hypot(dx, dz);
+          const distance = Math.hypot(dx, dz);
 
-        if (distance === 0) return null;
+          if (distance === 0) return null;
 
-        const offset = Math.min(1.5, distance * 0.3);
+          const offset = Math.min(1.5, distance * 0.3);
 
-        const x =
-          currentNode.x + (dx / distance) * offset;
+          const x =
+            currentNode.x + (dx / distance) * offset;
 
-        const z =
-          currentNode.z + (dz / distance) * offset;
+          const z =
+            currentNode.z + (dz / distance) * offset;
 
-        const rotation = Math.atan2(dx, dz);
+          const rotation = Math.atan2(dx, dz);
 
-        return (
-          <NavigationArrow
-            key={neighborId}
-            position={[x, 0.075, z]}
-            rotation={rotation}
-            disabled={isMoving}
-            onClick={() => moveTo(neighborId)}
-          />
-        );
-      })}
+          return (
+            <NavigationArrow
+              key={neighborId}
+              position={[x, 0.075, z]}
+              rotation={rotation}
+              disabled={isMoving}
+              onClick={() => moveTo(neighborId)}
+            />
+          );
+        })}
     </group>
   );
 }

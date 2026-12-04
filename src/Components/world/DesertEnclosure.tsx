@@ -1,5 +1,7 @@
 
-import { Text } from "@react-three/drei";
+import { Suspense } from "react";
+import { Float, Text } from "@react-three/drei";
+import BrrBrrPatapimModel from "../ui/CharactersModel/BrrBrrPatapimModel";
 
 const wood = "#80532f";
 const darkWood = "#49301d";
@@ -154,7 +156,7 @@ function Entrance() {
           outlineColor="#382719"
           renderOrder={10}
         >
-          DESERT ZONE
+          BRR BRR PATAPIM
         </Text>
 
         {/* Подпись */}
@@ -167,7 +169,7 @@ function Entrance() {
           anchorY="middle"
           renderOrder={10}
         >
-          WILD DESERT EXHIBIT
+          BRAINROT EXHIBIT
         </Text>
       </group>
     </group>
@@ -280,6 +282,29 @@ export default function DesertEnclosure() {
       ))}
 
       <Entrance />
+
+      {/* Circular character stage */}
+      <mesh position={[-12, 0.25, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[2, 2.3, 0.5, 32]} />
+        <meshStandardMaterial color="#b77a36" roughness={0.8} />
+      </mesh>
+
+      <mesh position={[-12, 0.52, 0]} castShadow receiveShadow>
+        <cylinderGeometry args={[1.8, 1.8, 0.08, 32]} />
+        <meshStandardMaterial color="#e0ad5f" roughness={0.65} />
+      </mesh>
+
+      <group position={[-12, 0.56, 0]}>
+        <Float
+          speed={0.8}
+          rotationIntensity={0.025}
+          floatIntensity={0.035}
+        >
+          <Suspense fallback={null}>
+            <BrrBrrPatapimModel />
+          </Suspense>
+        </Float>
+      </group>
 
       {/* Кактусы */}
       <Cactus position={[-16.2, 0, -3.8]} scale={1.1} />
