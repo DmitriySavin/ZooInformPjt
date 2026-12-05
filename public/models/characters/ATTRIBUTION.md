@@ -42,3 +42,15 @@ License: Sketchfab Standard (used with permission)
 **Spijoniro Golubiro** by meshy00
 Source: https://sketchfab.com/3d-models/spijoniro-golubiro-1c2db976025644c6b0a8ae8095c215f1
 License: Sketchfab Standard (used with permission)
+
+**Puddled Mud with Moss - PBR Seamless** by -Arthur-
+Source: https://sketchfab.com/3d-models/puddled-mud-with-moss-pbr-seamless-3c8f1977a3e94ab5a5701444446af58a
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**Glorbo Fruttodrillo Game 3D model - Free download** by Alex CGW
+Source: https://sketchfab.com/3d-models/glorbo-fruttodrillo-game-3d-model-free-download-d26a3b52c1894452acb2fbe9a9ba05be
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**ocean wave** by Andrea Marziano
+Source: https://sketchfab.com/3d-models/ocean-wave-f86f444dc7cc4458a0140f05a03c5896
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
