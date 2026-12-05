@@ -19,6 +19,7 @@ body {
     position: relative;
     width: 100vw;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background: #172019;
 }
@@ -94,6 +95,7 @@ body {
     background: rgba(17, 24, 19, 0.88);
     backdrop-filter: blur(12px);
     color: #f0f2e7;
+    max-width: min(520px, calc(100vw - 48px));
 }
 
 .quick-travel-title {
@@ -107,6 +109,8 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
+    max-height: 112px;
+    overflow-y: auto;
 }
 
 .quick-travel button {
@@ -161,34 +165,61 @@ body {
     }
 
     .game-controls {
-        bottom: 16px;
-        max-width: calc(100% - 24px);
-        padding: 10px 15px;
-        font-size: 9px;
-        letter-spacing: 0.7px;
+        bottom: calc(116px + env(safe-area-inset-bottom));
+        max-width: calc(100% - 20px);
+        padding: 8px 12px;
+        font-size: 8px;
+        letter-spacing: 0.35px;
         text-align: center;
+        white-space: normal;
     }
 
     .quick-travel {
-        bottom: 78px;
-        left: 12px;
-        gap: 7px;
-        padding: 9px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        left: 8px;
+        right: 8px;
+        max-width: none;
+        gap: 5px;
+        padding: 7px 8px;
     }
 
     .quick-travel-buttons {
-        display: grid;
-        grid-template-columns: repeat(2, max-content);
-        gap: 4px;
+        flex-wrap: nowrap;
+        max-height: none;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 2px;
+        scrollbar-width: thin;
     }
 
     .quick-travel button {
-        padding: 7px 8px;
-        font-size: 8px;
+        flex: 0 0 auto;
+        min-height: 36px;
+        padding: 8px 10px;
+        font-size: 10px;
     }
 
     .character-info {
+        top: auto;
         right: 12px;
+        bottom: calc(145px + env(safe-area-inset-bottom));
+        transform: none;
         width: min(280px, calc(100% - 24px));
     }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .game-header {
+        top: 8px;
+        left: 8px;
+        padding: 7px 10px;
+    }
+
+    .game-header h1 { font-size: 15px; }
+    .game-header span { display: none; }
+    .quick-travel { bottom: 8px; left: 8px; right: 8px; }
+    .quick-travel-title { display: none; }
+    .quick-travel-buttons { flex-wrap: nowrap; max-height: none; overflow-x: auto; }
+    .game-controls { bottom: 65px; font-size: 8px; }
+    .character-info { top: auto; bottom: 70px; right: 8px; transform: none; }
 }

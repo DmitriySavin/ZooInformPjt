@@ -98,12 +98,6 @@ function Lamp({ position }: { position: [number, number, number] }) {
         />
       </mesh>
 
-      <pointLight
-        position={[0, 2.6, 0]}
-        color="#ffc76b"
-        intensity={1.5}
-        distance={7}
-      />
     </group>
   );
 }

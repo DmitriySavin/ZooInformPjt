@@ -97,13 +97,9 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fill="#b9a98b"
               />
 
-              <rect
-                x="0"
-                y="67.5"
-                width="240"
-                height="15"
-                fill="#b9a98b"
-              />
+              <rect x="0" y="67.5" width="240" height="15" fill="#b9a98b" />
+              <rect x="22.5" y="75" width="15" height="18" fill="#b9a98b" />
+              <rect x="202.5" y="75" width="15" height="18" fill="#b9a98b" />
 
               <rect
                 x="0"
@@ -113,21 +109,8 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fill="#b9a98b"
               />
 
-              <rect
-                x="22.5"
-                y="172.5"
-                width="15"
-                height="31.5"
-                fill="#b9a98b"
-              />
-
-              <rect
-                x="202.5"
-                y="172.5"
-                width="15"
-                height="31.5"
-                fill="#b9a98b"
-              />
+              <rect x="22.5" y="172.5" width="15" height="31.5" fill="#b9a98b" />
+              <rect x="202.5" y="172.5" width="15" height="31.5" fill="#b9a98b" />
 
               <rect
                 x="102"
@@ -156,6 +139,24 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 opacity="0.6"
                 fill="none"
               />
+            </g>
+
+            {/* WEST CAPPUCHINO ASSASINO EXHIBIT */}
+            <g>
+              <rect x="12" y="102" width="36" height="36" rx="2" fill="#8a6c58" stroke="#49301d" strokeWidth="2" />
+              <rect x="14" y="104" width="32" height="32" rx="1" fill="none" stroke="#d7b58a" strokeWidth="1" strokeDasharray="2 2" />
+              <path d="M21 102 H39" stroke="#b9a98b" strokeWidth="3" />
+              <text x="30" y="117" textAnchor="middle" fontSize="3.6" fontWeight="bold" fill="#f4e8c9">CAPPUCHINO</text>
+              <text x="30" y="124" textAnchor="middle" fontSize="4" fontWeight="bold" fill="#f4e8c9">ASSASINO</text>
+            </g>
+
+            {/* EMPTY EAST EXHIBIT */}
+            <g>
+              <rect x="192" y="102" width="36" height="36" rx="2" fill="#68735a" stroke="#344e32" strokeWidth="2" />
+              <rect x="194" y="104" width="32" height="32" rx="1" fill="none" stroke="#a4ad91" strokeWidth="1" strokeDasharray="2 2" />
+              <path d="M201 102 H219" stroke="#b9a98b" strokeWidth="3" />
+              <text x="210" y="117" textAnchor="middle" fontSize="4" fontWeight="bold" fill="#f4e8c9">COMING</text>
+              <text x="210" y="124" textAnchor="middle" fontSize="4" fontWeight="bold" fill="#f4e8c9">SOON</text>
             </g>
 
             {/* CHIMPANZINI BANANINI ZONE */}
@@ -449,7 +450,7 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
               textAnchor="middle"
               opacity="0.9"
             >
-              <text x="120" y="62">
+              <text x="120" y="43">
                 NORTH PATH
               </text>
 

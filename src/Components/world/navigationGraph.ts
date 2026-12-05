@@ -65,11 +65,11 @@ const mainPath: [number, number][] = [
   [0, 20],
   [0, 30],
   [0, 40],
+  [0, 45],
   [0, 50],
 ];
 
 createLine(mainPath);
-
 // Поперечные дорожки.
 // Точки x=0 соединяют их с главной дорожкой.
 for (const z of [-30, -15, 15]) {
@@ -145,6 +145,12 @@ createLine([
   [30, 28],
 ]);
 
+// Прямые подходы к новым вольерам с поперечной дорожки.
+createLine([[-30, -15], [-30, -12], [-30, -9]]);
+createLine([[30, -15], [30, -12], [30, -9]]);
+createLine([[-25, -15], [-30, -15]]);
+createLine([[25, -15], [30, -15]]);
+
 export const navigationNodes = Array.from(nodes.values());
 
 export const navigationNodeMap = Object.fromEntries(
@@ -187,7 +193,7 @@ export const QUICK_TRAVEL_DESTINATIONS = [
     id: "lirili-larila",
     label: "Lirili Larila",
     nodeId: getId(30, 20),
-    yaw: Math.PI,
+    yaw: -Math.PI / 2,
   },
   {
     id: "chimpanzini",
@@ -200,6 +206,18 @@ export const QUICK_TRAVEL_DESTINATIONS = [
     label: "Balerino",
     nodeId: getId(5, -30),
     yaw: -Math.PI / 2,
+  },
+  {
+    id: "cappuchino-assasino",
+    label: "Cappuchino Assasino",
+    nodeId: getId(-30, -9),
+    yaw: Math.PI,
+  },
+  {
+    id: "coming-soon",
+    label: "Coming Soon",
+    nodeId: getId(30, -9),
+    yaw: Math.PI,
   },
   {
     id: "bombardino",

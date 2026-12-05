@@ -20,6 +20,7 @@ import SahurEnclosure from "./Zones/SahurEnclosure";
 import SideExhibits from "./Zones/SideExhibits";
 import ChimpanziniEnclosure from "./Zones/ChimpanziniEnclosure";
 import BalerinoEnclosure from "./Zones/BalerinoEnclosure";
+import NorthExhibits from "./Zones/NorthExhibits";
 import type { TravelRequest } from "./navigationGraph";
 
 interface PlayerPosition {
@@ -139,6 +140,7 @@ export default function World({
       <ChimpanziniEnclosure />
       <BalerinoEnclosure />
       <BombardiroEnclosure />
+      <NorthExhibits />
       <BombardiroFlight />
 
       <Player travelRequest={travelRequest} />

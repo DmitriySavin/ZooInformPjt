@@ -27,8 +27,9 @@ function isOnPath(x: number, z: number, margin = 0) {
   const mainPath = Math.abs(x) < 2.5 + margin;
 
   const crossPath =
+    Math.abs(z - 15) < 2.5 + margin ||
     Math.abs(z + 15) < 2.5 + margin ||
-    Math.abs(z - 15) < 2.5 + margin;
+    Math.abs(z + 30) < 2.5 + margin;
 
   const sahurPath =
     x > -6.5 - margin &&
@@ -45,12 +46,17 @@ function isOnPath(x: number, z: number, margin = 0) {
     z > 15 - margin &&
     z < 28 + margin;
 
+  const northExhibitApproaches =
+    (Math.abs(x + 30) < 2.5 + margin || Math.abs(x - 30) < 2.5 + margin) &&
+    z > -18 - margin && z < -8 + margin;
+
   return (
     mainPath ||
     crossPath ||
     sahurPath ||
     trippiTroppiPath ||
-    comingSoonPath
+    comingSoonPath ||
+    northExhibitApproaches
   );
 }
 
@@ -75,7 +81,18 @@ function isInsideEnclosure(x: number, z: number) {
     x >= 23.5 && x <= 36.5 &&
     z >= 23.5 && z <= 36.5;
 
-  return tralalero || desert || sahur || trippiTroppi || comingSoon;
+  const centralNorthwestExhibit =
+    x >= -18.5 && x <= -5.5 &&
+    z >= 38.5 && z <= 51.5;
+
+  const centralNortheastExhibit =
+    x >= 5.5 && x <= 18.5 &&
+    z >= 38.5 && z <= 51.5;
+
+  const newWestExhibit = x >= -36.5 && x <= -23.5 && z >= -6.5 && z <= 6.5;
+  const newEastExhibit = x >= 23.5 && x <= 36.5 && z >= -6.5 && z <= 6.5;
+
+  return tralalero || desert || sahur || trippiTroppi || comingSoon || centralNorthwestExhibit || centralNortheastExhibit || newWestExhibit || newEastExhibit;
 }
 
 function Terrain() {

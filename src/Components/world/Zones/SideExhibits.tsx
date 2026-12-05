@@ -63,36 +63,41 @@ function Lamp({
         />
       </mesh>
 
-      <pointLight
-        position={[0, 2.45, 0]}
-        color="#ffbd67"
-        intensity={1.1}
-        distance={7}
-      />
     </group>
   );
 }
 
-function ExhibitEnclosure({
+export function ExhibitEnclosure({
   centerX,
+  centerZ = exhibitZ,
+  entranceSide = "south",
   title,
   subtitle,
   platform = false,
   children,
 }: {
   centerX: number;
+  centerZ?: number;
+  entranceSide?: "south" | "west" | "east";
   title: string;
   subtitle: string;
   platform?: boolean;
   children?: ReactNode;
 }) {
-  const entranceZ = exhibitZ - 6;
+  const entranceZ = centerZ - 6;
+  const sideEntrance = entranceSide !== "south";
+  const entranceX = entranceSide === "west" ? centerX - 6 : centerX + 6;
+  const signRotation = entranceSide === "west" ? Math.PI / 2 : -Math.PI / 2;
+  const signOffset = entranceSide === "west" ? -0.35 : 0.35;
+  const entrancePosts: [number, number, number][] = sideEntrance
+    ? [[entranceX, 0, centerZ - 3], [entranceX, 0, centerZ + 3]]
+    : [[centerX - 2.5, 0, entranceZ], [centerX + 2.5, 0, entranceZ]];
 
   return (
     <group>
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[centerX, 0.025, exhibitZ]}
+        position={[centerX, 0.025, centerZ]}
         receiveShadow
       >
         <planeGeometry args={[12, 12]} />
@@ -102,12 +107,12 @@ function ExhibitEnclosure({
       {[-6, -3, 0, 3, 6].map((offset) => (
         <group key={`end-${offset}`}>
           <FencePost
-            position={[centerX + offset, 0, exhibitZ + 6]}
+            position={[centerX + offset, 0, centerZ + 6]}
           />
         </group>
       ))}
 
-      {[-6, -3, 3, 6].map((offset) => (
+      {(sideEntrance ? [-6, -3, 0, 3, 6] : [-6, -3, 3, 6]).map((offset) => (
         <FencePost
           key={`front-${offset}`}
           position={[centerX + offset, 0, entranceZ]}
@@ -116,42 +121,63 @@ function ExhibitEnclosure({
 
       {[-6, -3, 3, 6].map((offset) => (
         <group key={`side-${offset}`}>
-          <FencePost
-            position={[centerX - 6, 0, exhibitZ + offset]}
-          />
-          <FencePost
-            position={[centerX + 6, 0, exhibitZ + offset]}
-          />
+          {!(entranceSide === "west" && Math.abs(offset) === 3) && (
+            <FencePost position={[centerX - 6, 0, centerZ + offset]} />
+          )}
+          {!(entranceSide === "east" && Math.abs(offset) === 3) && (
+            <FencePost position={[centerX + 6, 0, centerZ + offset]} />
+          )}
         </group>
       ))}
 
       {[0.55, 1.25].map((y) => (
         <group key={y}>
+          {sideEntrance ? (
+            <FenceRail
+              position={[centerX, y, entranceZ]}
+              size={[12, 0.2, 0.22]}
+            />
+          ) : (
+            <>
+              <FenceRail
+                position={[centerX - 4.5, y, entranceZ]}
+                size={[3, 0.2, 0.22]}
+              />
+              <FenceRail
+                position={[centerX + 4.5, y, entranceZ]}
+                size={[3, 0.2, 0.22]}
+              />
+            </>
+          )}
           <FenceRail
-            position={[centerX - 4.5, y, entranceZ]}
-            size={[3, 0.2, 0.22]}
-          />
-          <FenceRail
-            position={[centerX + 4.5, y, entranceZ]}
-            size={[3, 0.2, 0.22]}
-          />
-          <FenceRail
-            position={[centerX, y, exhibitZ + 6]}
+            position={[centerX, y, centerZ + 6]}
             size={[12, 0.2, 0.22]}
           />
-          <FenceRail
-            position={[centerX - 6, y, exhibitZ]}
-            size={[0.22, 0.2, 12]}
-          />
-          <FenceRail
-            position={[centerX + 6, y, exhibitZ]}
-            size={[0.22, 0.2, 12]}
-          />
+          {(["west", "east"] as const).map((side) => {
+            const x = side === "west" ? centerX - 6 : centerX + 6;
+            if (entranceSide !== side) {
+              return (
+                <FenceRail
+                  key={side}
+                  position={[x, y, centerZ]}
+                  size={[0.22, 0.2, 12]}
+                />
+              );
+            }
+
+            return [-4.5, 4.5].map((offset) => (
+              <FenceRail
+                key={`${side}-${offset}`}
+                position={[x, y, centerZ + offset]}
+                size={[0.22, 0.2, 3]}
+              />
+            ));
+          })}
         </group>
       ))}
 
-      {[centerX - 2.5, centerX + 2.5].map((x) => (
-        <group key={`arch-${x}`} position={[x, 0, entranceZ]}>
+      {entrancePosts.map((position, index) => (
+        <group key={`arch-${index}`} position={position}>
           <mesh position={[0, 2, 0]} castShadow>
             <boxGeometry args={[0.55, 4, 0.55]} />
             <meshStandardMaterial color={darkWood} />
@@ -164,12 +190,20 @@ function ExhibitEnclosure({
         </group>
       ))}
 
-      <mesh position={[centerX, 4.2, entranceZ]} castShadow>
-        <boxGeometry args={[5.8, 0.35, 0.65]} />
+      <mesh
+        position={sideEntrance ? [entranceX, 4.2, centerZ] : [centerX, 4.2, entranceZ]}
+        castShadow
+      >
+        <boxGeometry args={sideEntrance ? [0.65, 0.35, 5.8] : [5.8, 0.35, 0.65]} />
         <meshStandardMaterial color={darkWood} />
       </mesh>
 
-      <group position={[centerX, 3.45, entranceZ - 0.35]}>
+      <group
+        position={sideEntrance
+          ? [entranceX + signOffset, 3.45, centerZ]
+          : [centerX, 3.45, entranceZ - 0.35]}
+        rotation={[0, sideEntrance ? signRotation : 0, 0]}
+      >
         <mesh>
           <boxGeometry args={[5, 1, 0.25]} />
           <meshStandardMaterial color={darkWood} roughness={0.8} />
@@ -208,12 +242,12 @@ function ExhibitEnclosure({
 
       {platform && (
         <>
-          <mesh position={[centerX, 0.25, exhibitZ]} castShadow>
+          <mesh position={[centerX, 0.25, centerZ]} castShadow>
             <cylinderGeometry args={[1.8, 2.1, 0.5, 32]} />
             <meshStandardMaterial color="#8b6842" roughness={0.8} />
           </mesh>
 
-          <mesh position={[centerX, 0.52, exhibitZ]} castShadow>
+          <mesh position={[centerX, 0.52, centerZ]} castShadow>
             <cylinderGeometry args={[1.65, 1.65, 0.08, 32]} />
             <meshStandardMaterial color="#d4ad72" roughness={0.65} />
           </mesh>
@@ -221,13 +255,13 @@ function ExhibitEnclosure({
       )}
 
       {children && (
-        <group position={[centerX, platform ? 0.57 : 0.025, exhibitZ]}>
+        <group position={[centerX, platform ? 0.57 : 0.025, centerZ]}>
           {children}
         </group>
       )}
 
       <mesh
-        position={[centerX - 4, 0.45, exhibitZ + 4]}
+        position={[centerX - 4, 0.45, centerZ + 4]}
         castShadow
       >
         <dodecahedronGeometry args={[0.55, 0]} />
@@ -235,15 +269,23 @@ function ExhibitEnclosure({
       </mesh>
 
       <mesh
-        position={[centerX + 4, 0.4, exhibitZ + 4]}
+        position={[centerX + 4, 0.4, centerZ + 4]}
         castShadow
       >
         <dodecahedronGeometry args={[0.48, 0]} />
         <meshStandardMaterial color="#8b806b" roughness={1} />
       </mesh>
 
-      <Lamp position={[centerX - 4.8, 0, exhibitZ - 3.5]} />
-      <Lamp position={[centerX + 4.8, 0, exhibitZ - 3.5]} />
+      <Lamp
+        position={sideEntrance
+          ? [centerX, 0, centerZ - 4.8]
+          : [centerX - 4.8, 0, centerZ - 3.5]}
+      />
+      <Lamp
+        position={sideEntrance
+          ? [centerX, 0, centerZ + 4.8]
+          : [centerX + 4.8, 0, centerZ - 3.5]}
+      />
     </group>
   );
 }

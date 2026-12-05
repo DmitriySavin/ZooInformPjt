@@ -47,8 +47,9 @@ function createPositions(
 
       // Поперечные дорожки.
       const onCrossPath =
+        Math.abs(z - 15) < 2.5 + radius + 0.5 ||
         Math.abs(z + 15) < 2.5 + radius + 0.5 ||
-        Math.abs(z - 15) < 2.5 + radius + 0.5;
+        Math.abs(z + 30) < 2.5 + radius + 0.5;
 
       // Ответвление к Sahur.
       const onSahurPath =
@@ -65,6 +66,10 @@ function createPositions(
         Math.abs(x - 30) < 2.5 + radius &&
         z > 15 - radius &&
         z < 28 + radius;
+
+      const onNorthExhibitApproach =
+        (Math.abs(x + 30) < 2.5 + radius || Math.abs(x - 30) < 2.5 + radius) &&
+        z > -18 - radius && z < -8 + radius;
 
       // Tralalero.
       const tralalero =
@@ -99,6 +104,22 @@ function createPositions(
         z + radius > 23.5 &&
         z - radius < 36.5;
 
+      const centralNorthwestExhibit =
+        x + radius > -18 && x - radius < -6 &&
+        z + radius > 39 && z - radius < 51;
+
+      const centralNortheastExhibit =
+        x + radius > 6 && x - radius < 18 &&
+        z + radius > 39 && z - radius < 51;
+
+      const westNorthExhibit =
+        x + radius > -36.5 && x - radius < -23.5 &&
+        z + radius > -6.5 && z - radius < 6.5;
+
+      const eastNorthExhibit =
+        x + radius > 23.5 && x - radius < 36.5 &&
+        z + radius > -6.5 && z - radius < 6.5;
+
       // Подходы ко входам.
       const blocksTralaleroEntrance =
         x + radius > 3 &&
@@ -116,11 +137,16 @@ function createPositions(
         onSahurPath ||
         onTrippiTroppiPath ||
         onComingSoonPath ||
+        onNorthExhibitApproach ||
         tralalero ||
         desert ||
         sahur ||
         trippiTroppi ||
         comingSoon ||
+        centralNorthwestExhibit ||
+        centralNortheastExhibit ||
+        westNorthExhibit ||
+        eastNorthExhibit ||
         blocksTralaleroEntrance ||
         blocksDesertEntrance
       ) {
