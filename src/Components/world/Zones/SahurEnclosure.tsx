@@ -128,6 +128,29 @@ function Lamp({
   );
 }
 
+function PineTree() {
+  return (
+    <group position={[-19.5, 0, 29.1]} scale={0.8}>
+      <mesh position={[0, 1.25, 0]} castShadow>
+        <cylinderGeometry args={[0.18, 0.32, 2.5, 7]} />
+        <meshStandardMaterial color="#63442c" roughness={1} />
+      </mesh>
+      <mesh position={[0, 2.7, 0]} castShadow>
+        <coneGeometry args={[1.55, 2.7, 7]} />
+        <meshStandardMaterial color="#315f35" roughness={1} />
+      </mesh>
+      <mesh position={[0, 3.65, 0]} castShadow>
+        <coneGeometry args={[1.2, 2.5, 7]} />
+        <meshStandardMaterial color="#3d7540" roughness={1} />
+      </mesh>
+      <mesh position={[0, 4.5, 0]} castShadow>
+        <coneGeometry args={[0.8, 2, 7]} />
+        <meshStandardMaterial color="#4b8046" roughness={1} />
+      </mesh>
+    </group>
+  );
+}
+
 export default function SahurEnclosure() {
   return (
     <group>
@@ -228,6 +251,8 @@ export default function SahurEnclosure() {
       {/* Фонари */}
       <Lamp position={[-7.2, 0, 26.5]} />
       <Lamp position={[-7.2, 0, 33.5]} />
+
+      <PineTree />
 
       <group
         position={[-23, 0, 27.5]}
