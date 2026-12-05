@@ -150,13 +150,13 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
               <text x="30" y="124" textAnchor="middle" fontSize="4" fontWeight="bold" fill="#f4e8c9">ASSASINO</text>
             </g>
 
-            {/* EMPTY EAST EXHIBIT */}
+            {/* GLORBO FRUTTODRILLO ZONE */}
             <g>
-              <rect x="192" y="102" width="36" height="36" rx="2" fill="#68735a" stroke="#344e32" strokeWidth="2" />
-              <rect x="194" y="104" width="32" height="32" rx="1" fill="none" stroke="#a4ad91" strokeWidth="1" strokeDasharray="2 2" />
+              <rect x="192" y="102" width="36" height="36" rx="2" fill="#537b81" stroke="#344e32" strokeWidth="2" />
+              <rect x="194" y="104" width="32" height="32" rx="1" fill="none" stroke="#9bc7ca" strokeWidth="1" strokeDasharray="2 2" />
               <path d="M201 102 H219" stroke="#b9a98b" strokeWidth="3" />
-              <text x="210" y="117" textAnchor="middle" fontSize="4" fontWeight="bold" fill="#f4e8c9">COMING</text>
-              <text x="210" y="124" textAnchor="middle" fontSize="4" fontWeight="bold" fill="#f4e8c9">SOON</text>
+              <text x="210" y="117" textAnchor="middle" fontSize="3.2" fontWeight="bold" fill="#f4e8c9">GLORBO</text>
+              <text x="210" y="124" textAnchor="middle" fontSize="2.8" fontWeight="bold" fill="#f4e8c9">FRUTTODRILLO</text>
             </g>
 
             {/* CHIMPANZINI BANANINI ZONE */}
