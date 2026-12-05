@@ -75,9 +75,28 @@
 
 @media (max-width: 600px) {
     .minimap {
-        width: 165px;
-        right: 12px;
-        bottom: 12px;
-        padding: 7px;
+        width: 130px;
+        right: 8px;
+        top: 78px;
+        bottom: auto;
+        padding: 6px;
+        opacity: 0.88;
+    }
+
+    .minimapHeader {
+        padding-bottom: 5px;
+        font-size: 9px;
+    }
+
+    .minimapFooter {
+        padding-top: 5px;
+        font-size: 7px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .minimap {
+        top: 8px;
+        width: 112px;
     }
 }

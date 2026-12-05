@@ -159,7 +159,6 @@ function Gravel({ item }: { item: GravelData }) {
 export default function Paths() {
   const stones = useMemo(() => createStones(), []);
   const gravel = useMemo(() => createGravel(), []);
-
   return (
     <group>
       {/* Небольшое основание под дорожками */}
@@ -196,7 +195,7 @@ export default function Paths() {
           position={[0, 0.005, z]}
           receiveShadow
         >
-          <planeGeometry args={[z === 15 ? 65.6 : 50.6, 5.6]} />
+          <planeGeometry args={[Math.abs(z) === 15 ? 65.6 : 50.6, 5.6]} />
           <meshStandardMaterial
             color="#88775d"
             roughness={1}
@@ -212,7 +211,7 @@ export default function Paths() {
           position={[0, 0.018, z]}
           receiveShadow
         >
-          <planeGeometry args={[z === 15 ? 65 : 50, 5]} />
+          <planeGeometry args={[Math.abs(z) === 15 ? 65 : 50, 5]} />
           <meshStandardMaterial
             color="#b9a27d"
             roughness={1}
@@ -238,6 +237,20 @@ export default function Paths() {
             receiveShadow
           >
             <planeGeometry args={[5, 10.5]} />
+            <meshStandardMaterial color="#b9a27d" roughness={1} />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Прямые подходы к двум новым вольерам */}
+      {[-30, 30].map((x) => (
+        <group key={`north-exhibit-approach-${x}`}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.005, -12]} receiveShadow>
+            <planeGeometry args={[5.6, 6.1]} />
+            <meshStandardMaterial color="#88775d" roughness={1} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.018, -12]} receiveShadow>
+            <planeGeometry args={[5, 5.5]} />
             <meshStandardMaterial color="#b9a27d" roughness={1} />
           </mesh>
         </group>

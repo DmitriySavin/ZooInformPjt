@@ -1,0 +1,31 @@
+import { Suspense } from "react";
+import { Float } from "@react-three/drei";
+import CappuchinoAssasinoModel from "../../ui/CharactersModel/CappuchinoAssasinoModel";
+import { ExhibitEnclosure } from "./SideExhibits";
+
+const exhibitCenterZ = 0;
+
+export default function NorthExhibits() {
+  return (
+    <Suspense fallback={null}>
+      <ExhibitEnclosure
+        centerX={-30}
+        centerZ={exhibitCenterZ}
+        title="CAPPUCHINO ASSASINO"
+        subtitle="THE SILENT SWORDSMAN"
+        platform
+      >
+        <Float speed={0.8} rotationIntensity={0.025} floatIntensity={0.035}>
+          <CappuchinoAssasinoModel />
+        </Float>
+      </ExhibitEnclosure>
+
+      <ExhibitEnclosure
+        centerX={30}
+        centerZ={exhibitCenterZ}
+        title="COMING SOON"
+        subtitle="NEW BRAINROT ARRIVING"
+      />
+    </Suspense>
+  );
+}

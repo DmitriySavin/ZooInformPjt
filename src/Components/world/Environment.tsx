@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import {
   Color,
+  DodecahedronGeometry,
   IcosahedronGeometry,
   MeshStandardMaterial,
   Object3D,
@@ -9,40 +10,99 @@ import {
 import type { InstancedMesh } from "three";
 
 import { createEnvironmentLayout } from "./environmentLayout";
+import type { EnvironmentObject } from "./environmentLayout";
 import Trees from "./Trees";
 
-function Bush({ scale = 1 }: { scale?: number }) {
+function Bushes({ bushes }: { bushes: EnvironmentObject[] }) {
+  const firstRef = useRef<InstancedMesh>(null);
+  const secondRef = useRef<InstancedMesh>(null);
+  const thirdRef = useRef<InstancedMesh>(null);
+  const geometries = useMemo(
+    () => [
+      new DodecahedronGeometry(0.65, 0),
+      new DodecahedronGeometry(0.55, 0),
+      new DodecahedronGeometry(0.48, 0),
+    ],
+    []
+  );
+  const materials = useMemo(
+    () => ["#416d39", "#527d40", "#63894a"].map(
+      (color) => new MeshStandardMaterial({ color, roughness: 1 })
+    ),
+    []
+  );
+
+  useEffect(() => {
+    const dummy = new Object3D();
+    const batches = [
+      { ref: firstRef.current, offset: [-0.35, 0.45, 0] },
+      { ref: secondRef.current, offset: [0.3, 0.4, 0.1] },
+      { ref: thirdRef.current, offset: [0, 0.65, -0.3] },
+    ];
+
+    bushes.forEach((bush, index) => {
+      const cosine = Math.cos(bush.rotation);
+      const sine = Math.sin(bush.rotation);
+
+      batches.forEach(({ ref, offset }) => {
+        if (!ref) return;
+        const scale = bush.scale;
+        const x = offset[0] * cosine + offset[2] * sine;
+        const z = -offset[0] * sine + offset[2] * cosine;
+        dummy.position.set(
+          bush.x + x * scale,
+          offset[1] * scale,
+          bush.z + z * scale
+        );
+        dummy.rotation.set(0, bush.rotation, 0);
+        dummy.scale.setScalar(scale);
+        dummy.updateMatrix();
+        ref.setMatrixAt(index, dummy.matrix);
+      });
+    });
+
+    batches.forEach(({ ref }) => {
+      if (!ref) return;
+      ref.instanceMatrix.needsUpdate = true;
+      ref.computeBoundingSphere();
+    });
+  }, [bushes]);
+
   return (
-    <group scale={scale}>
-      <mesh position={[-0.35, 0.45, 0]}>
-        <dodecahedronGeometry args={[0.65, 0]} />
-        <meshStandardMaterial color="#416d39" roughness={1} />
-      </mesh>
-
-      <mesh position={[0.3, 0.4, 0.1]}>
-        <dodecahedronGeometry args={[0.55, 0]} />
-        <meshStandardMaterial color="#527d40" roughness={1} />
-      </mesh>
-
-      <mesh position={[0, 0.65, -0.3]}>
-        <dodecahedronGeometry args={[0.48, 0]} />
-        <meshStandardMaterial color="#63894a" roughness={1} />
-      </mesh>
+    <group>
+      <instancedMesh ref={firstRef} args={[geometries[0], materials[0], bushes.length]} />
+      <instancedMesh ref={secondRef} args={[geometries[1], materials[1], bushes.length]} />
+      <instancedMesh ref={thirdRef} args={[geometries[2], materials[2], bushes.length]} />
     </group>
   );
 }
 
-function Rock({ scale = 1 }: { scale?: number }) {
-  return (
-    <mesh
-      scale={scale}
-      rotation={[0.2, 0.5, 0.1]}
-      position={[0, 0.25, 0]}
-    >
-      <dodecahedronGeometry args={[0.55, 0]} />
-      <meshStandardMaterial color="#77786c" roughness={1} />
-    </mesh>
+function Rocks({ rocks }: { rocks: EnvironmentObject[] }) {
+  const meshRef = useRef<InstancedMesh>(null);
+  const geometry = useMemo(() => new DodecahedronGeometry(0.55, 0), []);
+  const material = useMemo(
+    () => new MeshStandardMaterial({ color: "#77786c", roughness: 1 }),
+    []
   );
+
+  useEffect(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    const dummy = new Object3D();
+
+    rocks.forEach((rock, index) => {
+      dummy.position.set(rock.x, 0.25 * rock.scale, rock.z);
+      dummy.rotation.set(0.2, rock.rotation + 0.5, 0.1);
+      dummy.scale.setScalar(rock.scale);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(index, dummy.matrix);
+    });
+
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere();
+  }, [rocks]);
+
+  return <instancedMesh ref={meshRef} args={[geometry, material, rocks.length]} />;
 }
 
 // Кольцо скал вокруг всей карты.
@@ -168,29 +228,10 @@ export default function Environment() {
       <Trees trees={trees} />
 
       {/* Кусты */}
-      {bushes.map((bush) => (
-        <group
-          key={`bush-${bush.id}`}
-          position={[bush.x, 0, bush.z]}
-          rotation={[0, bush.rotation, 0]}
-        >
-          <Bush scale={bush.scale} />
-        </group>
-      ))}
+      <Bushes bushes={bushes} />
 
       {/* Камни */}
-      {rocks.map((rock) => (
-        <group
-          key={`rock-${rock.id}`}
-          position={[rock.x, 0, rock.z]}
-          rotation={[0, rock.rotation, 0]}
-        >
-          <Rock scale={rock.scale} />
-        </group>
-      ))}
+      <Rocks rocks={rocks} />
     </group>
   );
 }
-
-
-// 

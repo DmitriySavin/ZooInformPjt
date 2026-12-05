@@ -63,7 +63,7 @@ export default function App() {
       </header>
 
       <div className="game-controls">
-        DRAG MOUSE — LOOK AROUND | CLICK ARROWS — MOVE
+        DRAG TO LOOK AROUND · TAP OR CLICK ARROWS TO MOVE
       </div>
 
       <nav className="quick-travel" aria-label="Quick travel between enclosures">

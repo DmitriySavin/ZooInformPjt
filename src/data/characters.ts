@@ -28,4 +28,13 @@ export const characters: Character[] = [
     position: [0, 0, -20],
     zone: "Jungle Zone",
   },
+  {
+    id: 4,
+    name: "Cappuchino Assasino",
+    description: "A katana-wielding cappuccino with a taste for stealth.",
+    rarity: "Epic",
+    model: "/models/characters/cappuchino-assasino.glb",
+    position: [-30, 0, 0],
+    zone: "West Meadow",
+  },
 ];

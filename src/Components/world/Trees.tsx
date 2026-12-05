@@ -61,7 +61,7 @@ export default function Trees({ trees }: TreesProps) {
       { ref: upperRef.current, y: 4.5 },
     ];
 
-    for (const tree of trees) {
+    trees.forEach((tree, index) => {
       const scale = tree.scale;
 
       for (const item of meshes) {
@@ -78,11 +78,11 @@ export default function Trees({ trees }: TreesProps) {
         dummy.updateMatrix();
 
         item.ref.setMatrixAt(
-          trees.indexOf(tree),
+          index,
           dummy.matrix
         );
       }
-    }
+    });
 
     for (const item of meshes) {
       if (!item.ref) continue;
@@ -97,25 +97,21 @@ export default function Trees({ trees }: TreesProps) {
       <instancedMesh
         ref={trunkRef}
         args={[geometries.trunk, materials.trunk, trees.length]}
-        castShadow
       />
 
       <instancedMesh
         ref={lowerRef}
         args={[geometries.lower, materials.lower, trees.length]}
-        castShadow
       />
 
       <instancedMesh
         ref={middleRef}
         args={[geometries.middle, materials.middle, trees.length]}
-        castShadow
       />
 
       <instancedMesh
         ref={upperRef}
         args={[geometries.upper, materials.upper, trees.length]}
-        castShadow
       />
     </group>
   );

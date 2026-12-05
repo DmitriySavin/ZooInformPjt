@@ -1,5 +1,9 @@
 # 3D model attribution
 
+**Cappuchino Assasino** was supplied by the project owner in
+`cappuchino-assasino-well-rigged.zip` and is included as provided.
+The archive did not include attribution or license information.
+
 **Bombardino Crocodilo Game ready 3D model FREE** by Alex CGW  
 Source: https://sketchfab.com/3d-models/bombardino-crocodilo-game-ready-3d-model-free-82de12bb94e948e188dbe1a4dc83dceb  
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
