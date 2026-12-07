@@ -4,21 +4,24 @@ import { Box3, Group, Mesh, Vector3 } from "three";
 
 const MODEL_PATH = "/models/environment/ocean-wave.glb";
 const FLOOR_SIZE = 12;
-const WAVE_HEIGHT_SCALE = 0.04;
+const WAVE_HEIGHT_SCALE = 1;
 
 export default function OceanWaveSurface({
   position,
+  size: surfaceSize = FLOOR_SIZE,
 }: {
   position: [number, number, number];
+  size?: number;
 }) {
   const group = useRef<Group>(null);
   const { scene, animations } = useGLTF(MODEL_PATH);
   const model = useMemo(() => {
     const clone = scene.clone(true);
     const bounds = new Box3().setFromObject(clone);
-    const size = bounds.getSize(new Vector3());
+    const dimensions = bounds.getSize(new Vector3());
     const center = bounds.getCenter(new Vector3());
-    const scale = FLOOR_SIZE / Math.max(size.x, size.z);
+    const scale =
+      surfaceSize / Math.max(dimensions.x, dimensions.z);
 
     clone.position.set(-center.x, -center.y, -center.z);
     clone.traverse((object) => {
@@ -29,7 +32,7 @@ export default function OceanWaveSurface({
     });
 
     return { scene: clone, scale };
-  }, [scene]);
+  }, [scene, surfaceSize]);
   const { actions } = useAnimations(animations, group);
 
   useEffect(() => {

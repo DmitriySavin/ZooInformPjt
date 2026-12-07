@@ -14,6 +14,7 @@ import Enclosure from "./Enclosure";
 import DesertEnclosure from "./DesertEnclosure";
 import BombardiroEnclosure from "./Zones/BombardiroEnclosure";
 import BombardiroFlight from "./BombardiroFlight";
+import CavalloVirtuosoModel from "../ui/CharactersModel/CavalloVirtuosoModel";
 import Ground from "./Ground";
 import Environment from "./Environment";
 import SahurEnclosure from "./Zones/SahurEnclosure";
@@ -86,7 +87,7 @@ export default function World({
       shadows
       dpr={[1, 1.25]}
       camera={{
-        position: [0, 2, 10],
+        position: [0, 2, 45],
         fov: 75,
         near: 0.1,
         far: 500,
@@ -128,6 +129,7 @@ export default function World({
       <Ground />
       <Environment />
       <Paths />
+      <CavalloVirtuosoModel position={[0, 0, 52]} />
 
       <Enclosure />
       <DesertEnclosure />

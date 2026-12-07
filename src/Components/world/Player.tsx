@@ -165,7 +165,7 @@ export default function Player({ travelRequest }: PlayerProps) {
     pendingNodeId.current = node.id;
     targetPosition.current.set(node.x, CAMERA_HEIGHT, node.z);
     yaw.current = travelRequest.yaw;
-    pitch.current = 0.18;
+    pitch.current = travelRequest.pitch ?? 0.18;
   }, [travelRequest]);
 
   useEffect(() => {

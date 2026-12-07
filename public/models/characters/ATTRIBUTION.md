@@ -47,6 +47,14 @@ License: Sketchfab Standard (used with permission)
 Source: https://sketchfab.com/3d-models/puddled-mud-with-moss-pbr-seamless-3c8f1977a3e94ab5a5701444446af58a
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
+**Beach Sand Substance** by krys1997
+Source: https://sketchfab.com/3d-models/beach-sand-substance-5c08ab068a6c48ca9c07c2eb396ece2a
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**Cavallo Virtuoso** by Super Tablé
+Source: https://sketchfab.com/3d-models/cavallo-virtuoso-00b4c1bd1c7c43d0abd30a46033d936e
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 **Glorbo Fruttodrillo Game 3D model - Free download** by Alex CGW
 Source: https://sketchfab.com/3d-models/glorbo-fruttodrillo-game-3d-model-free-download-d26a3b52c1894452acb2fbe9a9ba05be
 License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

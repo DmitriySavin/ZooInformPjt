@@ -1,12 +1,19 @@
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { Float, Text } from "@react-three/drei";
 import LiriliLarilaModel from "../../ui/CharactersModel/LiriliLarilaModel";
 import TrippiTroppiModel from "../../ui/CharactersModel/TrippiTroppiModel";
 import DangerStars from "../DangerStars";
+import BeachSandSurface from "./BeachSandSurface";
+import OceanWaveSurface from "./OceanWaveSurface";
+import PuddledMudSurface from "./PuddledMudSurface";
 
 const wood = "#69452d";
 const darkWood = "#382719";
 const exhibitZ = 30;
+const poolSize = 11.4;
+const poolRimWidth = 0.35;
+const poolWaterSize = poolSize - poolRimWidth * 2;
 
 function FencePost({
   position,
@@ -68,57 +75,158 @@ function Lamp({
   );
 }
 
+function PoolBorder({
+  centerX,
+  centerZ,
+}: {
+  centerX: number;
+  centerZ: number;
+}) {
+  const rimOffset = (poolSize - poolRimWidth) / 2;
+  const sideLength = poolSize - poolRimWidth * 2;
+
+  return (
+    <>
+      {[-1, 1].map((direction) => (
+        <mesh
+          key={`z-${direction}`}
+          position={[centerX, 0.18, centerZ + direction * rimOffset]}
+          receiveShadow
+          castShadow
+        >
+          <boxGeometry args={[poolSize, 0.3, poolRimWidth]} />
+          <meshStandardMaterial color="#879391" roughness={0.85} />
+        </mesh>
+      ))}
+      {[-1, 1].map((direction) => (
+        <mesh
+          key={`x-${direction}`}
+          position={[centerX + direction * rimOffset, 0.18, centerZ]}
+          receiveShadow
+          castShadow
+        >
+          <boxGeometry args={[poolRimWidth, 0.3, sideLength]} />
+          <meshStandardMaterial color="#879391" roughness={0.85} />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
 export function ExhibitEnclosure({
   centerX,
   centerZ = exhibitZ,
-  entranceSide = "south",
+  entranceSide = "north",
   title,
   subtitle,
   danger = 2,
   platform = false,
+  platformScale = 1,
+  floorSurface = "grass",
   children,
 }: {
   centerX: number;
   centerZ?: number;
-  entranceSide?: "south" | "west" | "east";
+  entranceSide?: "north" | "south" | "west" | "east";
   title: string;
   subtitle: string;
   danger?: number;
   platform?: boolean;
+  platformScale?: number;
+  floorSurface?: "grass" | "ocean" | "mud" | "sand";
   children?: ReactNode;
 }) {
-  const entranceZ = centerZ - 6;
-  const sideEntrance = entranceSide !== "south";
+  const entranceZ = centerZ + (entranceSide === "south" ? 6 : -6);
+  const sideEntrance = entranceSide === "west" || entranceSide === "east";
   const entranceX = entranceSide === "west" ? centerX - 6 : centerX + 6;
   const signRotation = entranceSide === "west" ? Math.PI / 2 : -Math.PI / 2;
   const signOffset = entranceSide === "west" ? -0.35 : 0.35;
   const entrancePosts: [number, number, number][] = sideEntrance
     ? [[entranceX, 0, centerZ - 3], [entranceX, 0, centerZ + 3]]
     : [[centerX - 2.5, 0, entranceZ], [centerX + 2.5, 0, entranceZ]];
+  const northPostOffsets = entranceSide === "north"
+    ? [-6, -3, 3, 6]
+    : [-6, -3, 0, 3, 6];
+  const southPostOffsets = entranceSide === "south"
+    ? [-6, -3, 3, 6]
+    : [-6, -3, 0, 3, 6];
+  const frontSignZ = entranceZ + (entranceSide === "south" ? 0.35 : -0.35);
 
   return (
     <group>
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[centerX, 0.025, centerZ]}
-        receiveShadow
-      >
-        <planeGeometry args={[12, 12]} />
-        <meshStandardMaterial color="#657b49" roughness={1} />
-      </mesh>
+      {floorSurface === "ocean" ? (
+        <>
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[centerX, 0.035, centerZ]}
+            receiveShadow
+          >
+            <planeGeometry args={[poolWaterSize, poolWaterSize]} />
+            <meshStandardMaterial
+              color="#174b5a"
+              metalness={0.25}
+              roughness={0.3}
+            />
+          </mesh>
+          <OceanWaveSurface
+            position={[centerX, 0.055, centerZ]}
+            size={poolWaterSize}
+          />
+          <PoolBorder centerX={centerX} centerZ={centerZ} />
+        </>
+      ) : floorSurface === "mud" ? (
+        <Suspense
+          fallback={
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[centerX, 0.025, centerZ]}
+              receiveShadow
+            >
+              <planeGeometry args={[12, 12]} />
+              <meshStandardMaterial color="#657b49" roughness={1} />
+            </mesh>
+          }
+        >
+          <PuddledMudSurface position={[centerX, 0.035, centerZ]} />
+        </Suspense>
+      ) : floorSurface === "sand" ? (
+        <Suspense
+          fallback={
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[centerX, 0.025, centerZ]}
+              receiveShadow
+            >
+              <planeGeometry args={[12, 12]} />
+              <meshStandardMaterial color="#d2b37c" roughness={1} />
+            </mesh>
+          }
+        >
+          <BeachSandSurface position={[centerX, 0.035, centerZ]} />
+        </Suspense>
+      ) : (
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[centerX, 0.025, centerZ]}
+          receiveShadow
+        >
+          <planeGeometry args={[12, 12]} />
+          <meshStandardMaterial color="#657b49" roughness={1} />
+        </mesh>
+      )}
 
-      {[-6, -3, 0, 3, 6].map((offset) => (
+      {northPostOffsets.map((offset) => (
         <group key={`end-${offset}`}>
           <FencePost
-            position={[centerX + offset, 0, centerZ + 6]}
+            position={[centerX + offset, 0, centerZ - 6]}
           />
         </group>
       ))}
 
-      {(sideEntrance ? [-6, -3, 0, 3, 6] : [-6, -3, 3, 6]).map((offset) => (
+      {southPostOffsets.map((offset) => (
         <FencePost
-          key={`front-${offset}`}
-          position={[centerX + offset, 0, entranceZ]}
+          key={`south-${offset}`}
+          position={[centerX + offset, 0, centerZ + 6]}
         />
       ))}
 
@@ -135,27 +243,30 @@ export function ExhibitEnclosure({
 
       {[0.55, 1.25].map((y) => (
         <group key={y}>
-          {sideEntrance ? (
-            <FenceRail
-              position={[centerX, y, entranceZ]}
-              size={[12, 0.2, 0.22]}
-            />
-          ) : (
-            <>
-              <FenceRail
-                position={[centerX - 4.5, y, entranceZ]}
-                size={[3, 0.2, 0.22]}
-              />
-              <FenceRail
-                position={[centerX + 4.5, y, entranceZ]}
-                size={[3, 0.2, 0.22]}
-              />
-            </>
-          )}
-          <FenceRail
-            position={[centerX, y, centerZ + 6]}
-            size={[12, 0.2, 0.22]}
-          />
+          {[
+            { side: "north", z: centerZ - 6 },
+            { side: "south", z: centerZ + 6 },
+          ].map(({ side, z }) => (
+            <group key={side}>
+              {entranceSide === side ? (
+                <>
+                  <FenceRail
+                    position={[centerX - 4.5, y, z]}
+                    size={[3, 0.2, 0.22]}
+                  />
+                  <FenceRail
+                    position={[centerX + 4.5, y, z]}
+                    size={[3, 0.2, 0.22]}
+                  />
+                </>
+              ) : (
+                <FenceRail
+                  position={[centerX, y, z]}
+                  size={[12, 0.2, 0.22]}
+                />
+              )}
+            </group>
+          ))}
           {(["west", "east"] as const).map((side) => {
             const x = side === "west" ? centerX - 6 : centerX + 6;
             if (entranceSide !== side) {
@@ -204,8 +315,16 @@ export function ExhibitEnclosure({
       <group
         position={sideEntrance
           ? [entranceX + signOffset, 3.45, centerZ]
-          : [centerX, 3.45, entranceZ - 0.35]}
-        rotation={[0, sideEntrance ? signRotation : 0, 0]}
+          : [centerX, 3.45, frontSignZ]}
+        rotation={[
+          0,
+          sideEntrance
+            ? signRotation
+            : entranceSide === "south"
+              ? Math.PI
+              : 0,
+          0,
+        ]}
       >
         <mesh>
           <boxGeometry args={[5, 1, 0.25]} />
@@ -242,18 +361,22 @@ export function ExhibitEnclosure({
           {subtitle}
         </Text>
 
-        {title !== "COMING SOON" && <DangerStars position={[0, -0.34, -0.18]} rotation={[0, Math.PI, 0]} level={danger} maxWidth={4.5} fontSize={0.12} />}
+        <DangerStars position={[0, -0.34, -0.18]} rotation={[0, Math.PI, 0]} level={danger} maxWidth={4.5} fontSize={0.12} />
       </group>
 
       {platform && (
         <>
           <mesh position={[centerX, 0.25, centerZ]} castShadow>
-            <cylinderGeometry args={[1.8, 2.1, 0.5, 32]} />
+            <cylinderGeometry
+              args={[1.8 * platformScale, 2.1 * platformScale, 0.5, 32]}
+            />
             <meshStandardMaterial color="#8b6842" roughness={0.8} />
           </mesh>
 
           <mesh position={[centerX, 0.52, centerZ]} castShadow>
-            <cylinderGeometry args={[1.65, 1.65, 0.08, 32]} />
+            <cylinderGeometry
+              args={[1.65 * platformScale, 1.65 * platformScale, 0.08, 32]}
+            />
             <meshStandardMaterial color="#d4ad72" roughness={0.65} />
           </mesh>
         </>
@@ -304,6 +427,7 @@ export default function SideExhibits() {
         subtitle="BRAINROT EXHIBIT"
         danger={2}
         platform
+        floorSurface="mud"
       >
         <Float
           speed={0.8}
