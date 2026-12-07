@@ -149,7 +149,7 @@ createLine([[30, 10], [30, 15]]);
 
 // Прямые подходы к новым вольерам с поперечной дорожки.
 createLine([[-30, -15], [-30, -12], [-30, -9]]);
-createLine([[30, -15], [30, -12], [30, -9]]);
+createLine([[30, -15], [30, -12], [30, -9], [30, -6], [30, -3]]);
 createLine([[-25, -15], [-30, -15]]);
 createLine([[25, -15], [30, -15]]);
 
@@ -194,8 +194,8 @@ export const QUICK_TRAVEL_DESTINATIONS = [
   {
     id: "lirili-larila",
     label: "Lirili Larila",
-    nodeId: getId(30, 15),
-    yaw: Math.PI,
+    nodeId: getId(30, 20),
+    yaw: -Math.PI / 2,
   },
   {
     id: "chimpanzini",
@@ -218,7 +218,7 @@ export const QUICK_TRAVEL_DESTINATIONS = [
   {
     id: "coming-soon",
     label: "Coming Soon",
-    nodeId: getId(30, -15),
+    nodeId: getId(30, -9),
     yaw: Math.PI,
   },
   {

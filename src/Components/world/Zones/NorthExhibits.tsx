@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Float } from "@react-three/drei";
 import CappuchinoAssasinoModel from "../../ui/CharactersModel/CappuchinoAssasinoModel";
+import GlorboFruttodrilloModel from "../../ui/CharactersModel/GlorboFruttodrilloModel";
 import { ExhibitEnclosure } from "./SideExhibits";
 
 const exhibitCenterZ = 0;
@@ -24,9 +25,14 @@ export default function NorthExhibits() {
       <ExhibitEnclosure
         centerX={30}
         centerZ={exhibitCenterZ}
-        title="COMING SOON"
-        subtitle="NEW BRAINROT ARRIVING"
-      />
+        title="GLORBO FRUTTODRILLO"
+        subtitle="BRAINROT EXHIBIT"
+        platform
+        platformScale={1.5}
+        floorSurface="ocean"
+      >
+        <GlorboFruttodrilloModel />
+      </ExhibitEnclosure>
     </Suspense>
   );
 }
