@@ -53,8 +53,7 @@ function createLine(points: [number, number][]) {
 // Главная дорожка.
 // Большой шаг — 10 единиц, дополнительные точки — на пересечениях.
 const mainPath: [number, number][] = [
-  [0, -50],
-  [0, -40],
+  [0, -35],
   [0, -30],
   [0, -20],
   [0, -15],
@@ -72,7 +71,7 @@ const mainPath: [number, number][] = [
 createLine(mainPath);
 // Поперечные дорожки.
 // Точки x=0 соединяют их с главной дорожкой.
-for (const z of [-30, -15, 15]) {
+for (const z of [-15, 15]) {
   createLine([
     [-25, z],
     [-15, z],
@@ -81,6 +80,28 @@ for (const z of [-30, -15, 15]) {
     [5, z],
     [15, z],
     [25, z],
+  ]);
+}
+
+// Безопасные подходы от главной дорожки к боковым входам северных вольеров.
+createLine([
+  [0, -30],
+  [-3, -30],
+  [-5, -30],
+]);
+createLine([
+  [0, -30],
+  [3, -30],
+  [5, -30],
+]);
+
+// Подходы к южным входам крайних вольеров северного ряда.
+for (const x of [-30, 30]) {
+  createLine([
+    [x, -15],
+    [x, -18],
+    [x, -21],
+    [x, -23],
   ]);
 }
 
@@ -159,11 +180,12 @@ export const navigationNodeMap = Object.fromEntries(
   navigationNodes.map((node) => [node.id, node])
 ) as Record<string, NavigationNode>;
 
-export const START_NODE_ID = getId(0, 10);
+export const START_NODE_ID = getId(0, 45);
 
 export interface TravelRequest {
   nodeId: string;
   yaw: number;
+  pitch?: number;
 }
 
 export const QUICK_TRAVEL_DESTINATIONS = [
@@ -200,14 +222,28 @@ export const QUICK_TRAVEL_DESTINATIONS = [
   {
     id: "chimpanzini",
     label: "Chimpanzini",
-    nodeId: getId(0, -30),
+    nodeId: getId(-5, -30),
     yaw: Math.PI / 2,
   },
   {
     id: "balerino",
     label: "Balerino",
-    nodeId: getId(0, -30),
+    nodeId: getId(5, -30),
     yaw: -Math.PI / 2,
+  },
+  {
+    id: "boneca-ambalabu",
+    label: "Boneca Ambalabu",
+    nodeId: getId(-30, -23),
+    yaw: -0.3,
+    pitch: -0.2,
+  },
+  {
+    id: "frigo-camelo",
+    label: "Frigo Camelo",
+    nodeId: getId(30, -23),
+    yaw: -0.3,
+    pitch: -0.2,
   },
   {
     id: "cappuchino-assasino",
@@ -216,10 +252,11 @@ export const QUICK_TRAVEL_DESTINATIONS = [
     yaw: Math.PI,
   },
   {
-    id: "coming-soon",
+    id: "glorbo-fruttodrillo",
     label: "Glorbo Fruttodrillo",
     nodeId: getId(30, -9),
     yaw: Math.PI,
+    pitch: -0.2,
   },
   {
     id: "bombardino",

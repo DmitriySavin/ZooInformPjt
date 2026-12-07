@@ -79,27 +79,20 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
               fill="url(#grassPattern)"
             />
 
+            <g transform="translate(24 24) scale(0.8)">
             {/* Дорожки */}
             <g>
               <rect
                 x="112.5"
-                y="0"
+                y="15"
                 width="15"
-                height="240"
-                fill="#b9a98b"
-              />
-
-              <rect
-                x="0"
-                y="22.5"
-                width="240"
-                height="15"
+                height="255"
                 fill="#b9a98b"
               />
 
               <rect x="0" y="67.5" width="240" height="15" fill="#b9a98b" />
-              <rect x="22.5" y="75" width="15" height="18" fill="#b9a98b" />
-              <rect x="202.5" y="75" width="15" height="18" fill="#b9a98b" />
+              <rect x="22.5" y="48" width="15" height="45" fill="#b9a98b" />
+              <rect x="202.5" y="48" width="15" height="45" fill="#b9a98b" />
 
               <rect
                 x="0"
@@ -120,12 +113,17 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fill="#b9a98b"
               />
 
+              <rect x="102" y="22.5" width="10.5" height="15" fill="#b9a98b" />
+              <rect x="127.5" y="22.5" width="10.5" height="15" fill="#b9a98b" />
+
               <path
                 d="
-                  M112.5 0 V240
-                  M127.5 0 V240
-                  M0 22.5 H240
-                  M0 37.5 H240
+                  M112.5 15 V270
+                  M127.5 15 V270
+                  M30 48 V93
+                  M210 48 V93
+                  M102 22.5 H112.5
+                  M127.5 22.5 H138
                   M0 67.5 H240
                   M0 82.5 H240
                   M0 157.5 H240
@@ -140,6 +138,26 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 fill="none"
               />
             </g>
+
+            {/* BONECA AMBALABU ZONE */}
+            <g>
+              <rect x="12" y="12" width="36" height="36" rx="2" fill="#80945a" stroke="#493d25" strokeWidth="2" />
+              <text x="30" y="27" textAnchor="middle" fontSize="3.3" fontWeight="bold" fill="#f4e8c9">BONECA</text>
+              <text x="30" y="34" textAnchor="middle" fontSize="3" fontWeight="bold" fill="#f4e8c9">AMBALABU</text>
+            </g>
+
+            {/* FRIGO CAMELO ZONE */}
+            <g>
+              <rect x="192" y="12" width="36" height="36" rx="2" fill="#b58c54" stroke="#493d25" strokeWidth="2" />
+              <text x="210" y="27" textAnchor="middle" fontSize="3.7" fontWeight="bold" fill="#f4e8c9">FRIGO</text>
+              <text x="210" y="34" textAnchor="middle" fontSize="3.7" fontWeight="bold" fill="#f4e8c9">CAMELO</text>
+            </g>
+
+            <path
+              d="M21 48 H39 M201 48 H219"
+              stroke="#b9a98b"
+              strokeWidth="4"
+            />
 
             {/* WEST CAPPUCHINO ASSASINO EXHIBIT */}
             <g>
@@ -450,7 +468,7 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
               textAnchor="middle"
               opacity="0.9"
             >
-              <text x="120" y="43">
+              <text x="120" y="88">
                 NORTH PATH
               </text>
 
@@ -484,6 +502,7 @@ export default function MiniMap({ playerPosition }: MiniMapProps) {
                 r="1.3"
                 fill="#ffffff"
               />
+            </g>
             </g>
           </g>
         </svg>

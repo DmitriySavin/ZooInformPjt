@@ -19,7 +19,7 @@ export default function App() {
   const [playerPosition, setPlayerPosition] =
     useState<PlayerPosition>({
       x: 0,
-      z: 10,
+      z: 45,
     });
 
   const [travelRequest, setTravelRequest] =
@@ -35,6 +35,7 @@ export default function App() {
     setTravelRequest({
       nodeId: destination.nodeId,
       yaw: destination.yaw,
+      pitch: destination.pitch,
     });
   }, []);
 
