@@ -10,7 +10,7 @@ interface StoneData {
   color: string;
 }
 
-const CROSSROAD_ZS = [-30, -15, 15];
+const CROSSROAD_ZS = [-15, 15];
 
 function createStones(): StoneData[] {
   let seed = 4812;
@@ -31,8 +31,8 @@ function createStones(): StoneData[] {
   ];
 
   // Каменная окантовка главной дорожки.
-  for (let i = 0; i < 44; i++) {
-    const z = -47 + i * 2.15;
+  for (let i = 0; i < 39; i++) {
+    const z = -32 + i * 2.15;
 
     for (const side of [-1, 1]) {
       stones.push({
@@ -104,7 +104,7 @@ function createGravel(): GravelData[] {
         ? (random() - 0.5) * 4.3
         : (random() - 0.5) * 48,
       z: vertical
-        ? -48 + random() * 96
+        ? -33 + random() * 82
         : CROSSROAD_ZS[
             Math.floor(random() * CROSSROAD_ZS.length)
           ] +
@@ -164,10 +164,10 @@ export default function Paths() {
       {/* Небольшое основание под дорожками */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, -0.005, 0]}
+        position={[0, -0.005, 7.5]}
         receiveShadow
       >
-        <planeGeometry args={[5.6, 100]} />
+        <planeGeometry args={[5.6, 85]} />
         <meshStandardMaterial
           color="#88775d"
           roughness={1}
@@ -177,10 +177,10 @@ export default function Paths() {
       {/* Главная дорожка */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.012, 0]}
+        position={[0, 0.012, 7.5]}
         receiveShadow
       >
-        <planeGeometry args={[5, 100]} />
+        <planeGeometry args={[5, 85]} />
         <meshStandardMaterial
           color="#b9a27d"
           roughness={1}
@@ -195,7 +195,7 @@ export default function Paths() {
           position={[0, 0.005, z]}
           receiveShadow
         >
-          <planeGeometry args={[Math.abs(z) === 15 ? 65.6 : 50.6, 5.6]} />
+          <planeGeometry args={[65.6, 5.6]} />
           <meshStandardMaterial
             color="#88775d"
             roughness={1}
@@ -211,11 +211,24 @@ export default function Paths() {
           position={[0, 0.018, z]}
           receiveShadow
         >
-          <planeGeometry args={[Math.abs(z) === 15 ? 65 : 50, 5]} />
+          <planeGeometry args={[65, 5]} />
           <meshStandardMaterial
             color="#b9a27d"
             roughness={1}
           />
+        </mesh>
+      ))}
+
+      {/* Короткие ответвления идут между вольерами шимпанзини и балерино. */}
+      {[-1, 1].map((side) => (
+        <mesh
+          key={`north-center-entry-${side}`}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[side * 2.75, 0.018, -30]}
+          receiveShadow
+        >
+          <planeGeometry args={[5.5, 5]} />
+          <meshStandardMaterial color="#b9a27d" roughness={1} />
         </mesh>
       ))}
 
@@ -242,15 +255,23 @@ export default function Paths() {
         </group>
       ))}
 
-      {/* Прямые подходы к двум новым вольерам */}
+      {/* Подходы к северным вольерам с центральной дорожки. */}
       {[-30, 30].map((x) => (
         <group key={`north-exhibit-approach-${x}`}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.005, -12]} receiveShadow>
-            <planeGeometry args={[5.6, 6.1]} />
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[x, 0.005, -19.5]}
+            receiveShadow
+          >
+            <planeGeometry args={[5.6, 9.6]} />
             <meshStandardMaterial color="#88775d" roughness={1} />
           </mesh>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.018, -12]} receiveShadow>
-            <planeGeometry args={[5, 5.5]} />
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[x, 0.018, -19.5]}
+            receiveShadow
+          >
+            <planeGeometry args={[5, 9]} />
             <meshStandardMaterial color="#b9a27d" roughness={1} />
           </mesh>
         </group>

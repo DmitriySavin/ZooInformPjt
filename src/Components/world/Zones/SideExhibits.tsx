@@ -4,6 +4,7 @@ import { Float, Text } from "@react-three/drei";
 import LiriliLarilaModel from "../../ui/CharactersModel/LiriliLarilaModel";
 import TrippiTroppiModel from "../../ui/CharactersModel/TrippiTroppiModel";
 import DangerStars from "../DangerStars";
+import BeachSandSurface from "./BeachSandSurface";
 import OceanWaveSurface from "./OceanWaveSurface";
 import PuddledMudSurface from "./PuddledMudSurface";
 
@@ -115,7 +116,7 @@ function PoolBorder({
 export function ExhibitEnclosure({
   centerX,
   centerZ = exhibitZ,
-  entranceSide = "south",
+  entranceSide = "north",
   title,
   subtitle,
   danger = 2,
@@ -126,23 +127,30 @@ export function ExhibitEnclosure({
 }: {
   centerX: number;
   centerZ?: number;
-  entranceSide?: "south" | "west" | "east";
+  entranceSide?: "north" | "south" | "west" | "east";
   title: string;
   subtitle: string;
   danger?: number;
   platform?: boolean;
   platformScale?: number;
-  floorSurface?: "grass" | "ocean" | "mud";
+  floorSurface?: "grass" | "ocean" | "mud" | "sand";
   children?: ReactNode;
 }) {
-  const entranceZ = centerZ - 6;
-  const sideEntrance = entranceSide !== "south";
+  const entranceZ = centerZ + (entranceSide === "south" ? 6 : -6);
+  const sideEntrance = entranceSide === "west" || entranceSide === "east";
   const entranceX = entranceSide === "west" ? centerX - 6 : centerX + 6;
   const signRotation = entranceSide === "west" ? Math.PI / 2 : -Math.PI / 2;
   const signOffset = entranceSide === "west" ? -0.35 : 0.35;
   const entrancePosts: [number, number, number][] = sideEntrance
     ? [[entranceX, 0, centerZ - 3], [entranceX, 0, centerZ + 3]]
     : [[centerX - 2.5, 0, entranceZ], [centerX + 2.5, 0, entranceZ]];
+  const northPostOffsets = entranceSide === "north"
+    ? [-6, -3, 3, 6]
+    : [-6, -3, 0, 3, 6];
+  const southPostOffsets = entranceSide === "south"
+    ? [-6, -3, 3, 6]
+    : [-6, -3, 0, 3, 6];
+  const frontSignZ = entranceZ + (entranceSide === "south" ? 0.35 : -0.35);
 
   return (
     <group>
@@ -181,6 +189,21 @@ export function ExhibitEnclosure({
         >
           <PuddledMudSurface position={[centerX, 0.035, centerZ]} />
         </Suspense>
+      ) : floorSurface === "sand" ? (
+        <Suspense
+          fallback={
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[centerX, 0.025, centerZ]}
+              receiveShadow
+            >
+              <planeGeometry args={[12, 12]} />
+              <meshStandardMaterial color="#d2b37c" roughness={1} />
+            </mesh>
+          }
+        >
+          <BeachSandSurface position={[centerX, 0.035, centerZ]} />
+        </Suspense>
       ) : (
         <mesh
           rotation={[-Math.PI / 2, 0, 0]}
@@ -192,18 +215,18 @@ export function ExhibitEnclosure({
         </mesh>
       )}
 
-      {[-6, -3, 0, 3, 6].map((offset) => (
+      {northPostOffsets.map((offset) => (
         <group key={`end-${offset}`}>
           <FencePost
-            position={[centerX + offset, 0, centerZ + 6]}
+            position={[centerX + offset, 0, centerZ - 6]}
           />
         </group>
       ))}
 
-      {(sideEntrance ? [-6, -3, 0, 3, 6] : [-6, -3, 3, 6]).map((offset) => (
+      {southPostOffsets.map((offset) => (
         <FencePost
-          key={`front-${offset}`}
-          position={[centerX + offset, 0, entranceZ]}
+          key={`south-${offset}`}
+          position={[centerX + offset, 0, centerZ + 6]}
         />
       ))}
 
@@ -220,27 +243,30 @@ export function ExhibitEnclosure({
 
       {[0.55, 1.25].map((y) => (
         <group key={y}>
-          {sideEntrance ? (
-            <FenceRail
-              position={[centerX, y, entranceZ]}
-              size={[12, 0.2, 0.22]}
-            />
-          ) : (
-            <>
-              <FenceRail
-                position={[centerX - 4.5, y, entranceZ]}
-                size={[3, 0.2, 0.22]}
-              />
-              <FenceRail
-                position={[centerX + 4.5, y, entranceZ]}
-                size={[3, 0.2, 0.22]}
-              />
-            </>
-          )}
-          <FenceRail
-            position={[centerX, y, centerZ + 6]}
-            size={[12, 0.2, 0.22]}
-          />
+          {[
+            { side: "north", z: centerZ - 6 },
+            { side: "south", z: centerZ + 6 },
+          ].map(({ side, z }) => (
+            <group key={side}>
+              {entranceSide === side ? (
+                <>
+                  <FenceRail
+                    position={[centerX - 4.5, y, z]}
+                    size={[3, 0.2, 0.22]}
+                  />
+                  <FenceRail
+                    position={[centerX + 4.5, y, z]}
+                    size={[3, 0.2, 0.22]}
+                  />
+                </>
+              ) : (
+                <FenceRail
+                  position={[centerX, y, z]}
+                  size={[12, 0.2, 0.22]}
+                />
+              )}
+            </group>
+          ))}
           {(["west", "east"] as const).map((side) => {
             const x = side === "west" ? centerX - 6 : centerX + 6;
             if (entranceSide !== side) {
@@ -289,8 +315,16 @@ export function ExhibitEnclosure({
       <group
         position={sideEntrance
           ? [entranceX + signOffset, 3.45, centerZ]
-          : [centerX, 3.45, entranceZ - 0.35]}
-        rotation={[0, sideEntrance ? signRotation : 0, 0]}
+          : [centerX, 3.45, frontSignZ]}
+        rotation={[
+          0,
+          sideEntrance
+            ? signRotation
+            : entranceSide === "south"
+              ? Math.PI
+              : 0,
+          0,
+        ]}
       >
         <mesh>
           <boxGeometry args={[5, 1, 0.25]} />
@@ -327,7 +361,7 @@ export function ExhibitEnclosure({
           {subtitle}
         </Text>
 
-        {title !== "COMING SOON" && <DangerStars position={[0, -0.34, -0.18]} rotation={[0, Math.PI, 0]} level={danger} maxWidth={4.5} fontSize={0.12} />}
+        <DangerStars position={[0, -0.34, -0.18]} rotation={[0, Math.PI, 0]} level={danger} maxWidth={4.5} fontSize={0.12} />
       </group>
 
       {platform && (
