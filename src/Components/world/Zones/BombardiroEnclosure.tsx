@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Text } from "@react-three/drei";
 import BombardiroWarningSign from "../BombardiroWarningSign";
+import DangerStars from "../DangerStars";
 
 const fenceColor = "#80532f";
 const darkWood = "#49301d";
@@ -94,7 +95,7 @@ function EntrancePlaque() {
         BOMBARDIRO CROCODILO
       </Text>
       <Text
-        position={[-0.18, -0.25, 0]}
+        position={[-0.18, -0.18, 0]}
         rotation={[0, -Math.PI / 2, 0]}
         fontSize={0.14}
         color="#ffffff"
@@ -103,6 +104,7 @@ function EntrancePlaque() {
       >
         ESCAPED
       </Text>
+      <DangerStars position={[-0.18, -0.34, 0]} rotation={[0, -Math.PI / 2, 0]} level={5} maxWidth={4.3} fontSize={0.12} />
     </group>
   );
 }

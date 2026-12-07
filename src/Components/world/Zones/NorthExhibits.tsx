@@ -13,6 +13,7 @@ export default function NorthExhibits() {
         centerZ={exhibitCenterZ}
         title="CAPPUCHINO ASSASINO"
         subtitle="THE SILENT SWORDSMAN"
+        danger={4}
         platform
       >
         <Float speed={0.8} rotationIntensity={0.025} floatIntensity={0.035}>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Float, Text } from "@react-three/drei";
 import LiriliLarilaModel from "../../ui/CharactersModel/LiriliLarilaModel";
 import TrippiTroppiModel from "../../ui/CharactersModel/TrippiTroppiModel";
+import DangerStars from "../DangerStars";
 
 const wood = "#69452d";
 const darkWood = "#382719";
@@ -73,6 +74,7 @@ export function ExhibitEnclosure({
   entranceSide = "south",
   title,
   subtitle,
+  danger = 2,
   platform = false,
   children,
 }: {
@@ -81,6 +83,7 @@ export function ExhibitEnclosure({
   entranceSide?: "south" | "west" | "east";
   title: string;
   subtitle: string;
+  danger?: number;
   platform?: boolean;
   children?: ReactNode;
 }) {
@@ -229,7 +232,7 @@ export function ExhibitEnclosure({
         </Text>
 
         <Text
-          position={[0, -0.25, -0.18]}
+          position={[0, -0.17, -0.18]}
           rotation={[0, Math.PI, 0]}
           fontSize={0.12}
           color="#ffffff"
@@ -238,6 +241,8 @@ export function ExhibitEnclosure({
         >
           {subtitle}
         </Text>
+
+        {title !== "COMING SOON" && <DangerStars position={[0, -0.34, -0.18]} rotation={[0, Math.PI, 0]} level={danger} maxWidth={4.5} fontSize={0.12} />}
       </group>
 
       {platform && (
@@ -297,6 +302,7 @@ export default function SideExhibits() {
         centerX={-30}
         title="TRIPPI TROPPI"
         subtitle="BRAINROT EXHIBIT"
+        danger={2}
         platform
       >
         <Float
@@ -312,6 +318,7 @@ export default function SideExhibits() {
         centerX={30}
         title="LIRILI LARILA"
         subtitle="BRAINROT EXHIBIT"
+        danger={2}
       >
         <LiriliLarilaModel />
       </ExhibitEnclosure>

@@ -29,7 +29,6 @@ interface PlayerPosition {
 }
 
 interface WorldProps {
-  onCharacterSelect: (id: number) => void;
   onPlayerPositionChange: (
     position: PlayerPosition
   ) => void;
@@ -79,12 +78,9 @@ function PlayerPositionReporter({
 }
 
 export default function World({
-  onCharacterSelect,
   onPlayerPositionChange,
   travelRequest,
 }: WorldProps) {
-  void onCharacterSelect;
-
   return (
     <Canvas
       shadows
