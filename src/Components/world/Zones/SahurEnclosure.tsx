@@ -1,6 +1,7 @@
 
 import { Text, Float } from "@react-three/drei";
 import TungTungSahurModel from "../../ui/CharactersModel/TungTungSahurModel";
+import DangerStars from "../DangerStars";
 import SpijoniroGolubiroModel from "../../ui/CharactersModel/SpijoniroGolubiroModel";
 
 const wood = "#69452d";
@@ -89,7 +90,7 @@ function Entrance() {
         </Text>
 
         <Text
-          position={[0.18, -0.25, 0]}
+          position={[0.18, -0.18, 0]}
           rotation={[0, Math.PI / 2, 0]}
           fontSize={0.12}
           color="#ffffff"
@@ -98,6 +99,7 @@ function Entrance() {
         >
           BRAINROT EXHIBIT
         </Text>
+        <DangerStars position={[0.18, -0.34, 0]} rotation={[0, Math.PI / 2, 0]} level={3} maxWidth={4.3} fontSize={0.12} />
       </group>
     </group>
   );

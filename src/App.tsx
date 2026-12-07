@@ -7,7 +7,6 @@ import {
   QUICK_TRAVEL_DESTINATIONS,
   type TravelRequest,
 } from "./Components/world/navigationGraph";
-import { characters } from "./data/characters";
 
 import "./App.css";
 
@@ -17,9 +16,6 @@ interface PlayerPosition {
 }
 
 export default function App() {
-  const [selectedCharacter, setSelectedCharacter] =
-    useState<number | null>(null);
-
   const [playerPosition, setPlayerPosition] =
     useState<PlayerPosition>({
       x: 0,
@@ -28,7 +24,6 @@ export default function App() {
 
   const [travelRequest, setTravelRequest] =
     useState<TravelRequest | null>(null);
-
   const handlePlayerPositionChange = useCallback(
     (position: PlayerPosition) => {
       setPlayerPosition(position);
@@ -43,14 +38,9 @@ export default function App() {
     });
   }, []);
 
-  const character = characters.find(
-    (item) => item.id === selectedCharacter
-  );
-
   return (
     <main className="game">
       <World
-        onCharacterSelect={setSelectedCharacter}
         onPlayerPositionChange={
           handlePlayerPositionChange
         }
@@ -83,19 +73,6 @@ export default function App() {
 
       <MiniMap playerPosition={playerPosition} />
 
-      {character && (
-        <div className="character-info">
-          <h2>{character.name}</h2>
-          <p>{character.description}</p>
-          <span>{character.rarity}</span>
-
-          <button
-            onClick={() => setSelectedCharacter(null)}
-          >
-            CLOSE
-          </button>
-        </div>
-      )}
     </main>
   );
 }

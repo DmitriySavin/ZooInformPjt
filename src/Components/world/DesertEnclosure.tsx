@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 import { Float, Text } from "@react-three/drei";
 import BrrBrrPatapimModel from "../ui/CharactersModel/BrrBrrPatapimModel";
+import DangerStars from "./DangerStars";
 
 const wood = "#80532f";
 const darkWood = "#49301d";
@@ -161,7 +162,7 @@ function Entrance() {
 
         {/* Подпись */}
         <Text
-          position={[0.195, -0.27, 0]}
+          position={[0.195, -0.18, 0]}
           rotation={[0, Math.PI / 2, 0]}
           fontSize={0.13}
           color="#ffffff"
@@ -171,6 +172,7 @@ function Entrance() {
         >
           BRAINROT EXHIBIT
         </Text>
+        <DangerStars position={[0.195, -0.34, 0]} rotation={[0, Math.PI / 2, 0]} level={3} maxWidth={4.3} fontSize={0.12} />
       </group>
     </group>
   );

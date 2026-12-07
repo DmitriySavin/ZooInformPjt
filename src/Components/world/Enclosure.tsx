@@ -1,6 +1,7 @@
 
 import { Text } from "@react-three/drei";
 import TralaleroModel from "../ui/CharactersModel/TralaleroModel";
+import DangerStars from "./DangerStars";
 
 const wood = "#80532f";
 const darkWood = "#49301d";
@@ -158,7 +159,7 @@ function Entrance() {
         </Text>
 
         <Text
-          position={[-0.195, -0.25, 0]}
+          position={[-0.195, -0.18, 0]}
           rotation={[0, -Math.PI / 2, 0]}
           fontSize={0.13}
           color="#ffffff"
@@ -167,6 +168,7 @@ function Entrance() {
         >
           BRAINROT EXHIBIT
         </Text>
+        <DangerStars position={[-0.195, -0.34, 0]} rotation={[0, -Math.PI / 2, 0]} level={5} maxWidth={4.2} fontSize={0.12} />
       </group>
     </group>
   );

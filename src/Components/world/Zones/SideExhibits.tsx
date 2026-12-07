@@ -1,43 +1,12 @@
 import type { ReactNode } from "react";
-import { Float, Text, useGLTF } from "@react-three/drei";
-import { useMemo } from "react";
-import { Mesh } from "three";
+import { Float, Text } from "@react-three/drei";
 import LiriliLarilaModel from "../../ui/CharactersModel/LiriliLarilaModel";
 import TrippiTroppiModel from "../../ui/CharactersModel/TrippiTroppiModel";
-import OceanWaveSurface from "./OceanWaveSurface";
+import DangerStars from "../DangerStars";
 
 const wood = "#69452d";
 const darkWood = "#382719";
 const exhibitZ = 30;
-const SWAMP_GROUND_PATH =
-  "/models/environment/puddled-mud-with-moss.glb";
-
-function SwampGround({
-  position,
-}: {
-  position: [number, number, number];
-}) {
-  const { scene } = useGLTF(SWAMP_GROUND_PATH);
-  const ground = useMemo(() => {
-    const clone = scene.clone(true);
-
-    clone.traverse((object) => {
-      if (object instanceof Mesh) {
-        object.receiveShadow = true;
-      }
-    });
-
-    return clone;
-  }, [scene]);
-
-  return (
-    <group position={position} scale={2}>
-      <primitive object={ground} />
-    </group>
-  );
-}
-
-useGLTF.preload(SWAMP_GROUND_PATH);
 
 function FencePost({
   position,
@@ -105,9 +74,8 @@ export function ExhibitEnclosure({
   entranceSide = "south",
   title,
   subtitle,
+  danger = 2,
   platform = false,
-  platformScale = 1,
-  floorSurface = "grass",
   children,
 }: {
   centerX: number;
@@ -115,9 +83,8 @@ export function ExhibitEnclosure({
   entranceSide?: "south" | "west" | "east";
   title: string;
   subtitle: string;
+  danger?: number;
   platform?: boolean;
-  platformScale?: number;
-  floorSurface?: "grass" | "swamp" | "ocean";
   children?: ReactNode;
 }) {
   const entranceZ = centerZ - 6;
@@ -131,20 +98,14 @@ export function ExhibitEnclosure({
 
   return (
     <group>
-      {floorSurface === "swamp" ? (
-        <SwampGround position={[centerX, 0.025, centerZ]} />
-      ) : floorSurface === "ocean" ? (
-        <OceanWaveSurface position={[centerX, -0.08, centerZ]} />
-      ) : (
-        <mesh
-          rotation={[-Math.PI / 2, 0, 0]}
-          position={[centerX, 0.025, centerZ]}
-          receiveShadow
-        >
-          <planeGeometry args={[12, 12]} />
-          <meshStandardMaterial color="#657b49" roughness={1} />
-        </mesh>
-      )}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[centerX, 0.025, centerZ]}
+        receiveShadow
+      >
+        <planeGeometry args={[12, 12]} />
+        <meshStandardMaterial color="#657b49" roughness={1} />
+      </mesh>
 
       {[-6, -3, 0, 3, 6].map((offset) => (
         <group key={`end-${offset}`}>
@@ -271,7 +232,7 @@ export function ExhibitEnclosure({
         </Text>
 
         <Text
-          position={[0, -0.25, -0.18]}
+          position={[0, -0.17, -0.18]}
           rotation={[0, Math.PI, 0]}
           fontSize={0.12}
           color="#ffffff"
@@ -280,21 +241,19 @@ export function ExhibitEnclosure({
         >
           {subtitle}
         </Text>
+
+        {title !== "COMING SOON" && <DangerStars position={[0, -0.34, -0.18]} rotation={[0, Math.PI, 0]} level={danger} maxWidth={4.5} fontSize={0.12} />}
       </group>
 
       {platform && (
         <>
           <mesh position={[centerX, 0.25, centerZ]} castShadow>
-            <cylinderGeometry
-              args={[1.8 * platformScale, 2.1 * platformScale, 0.5, 32]}
-            />
+            <cylinderGeometry args={[1.8, 2.1, 0.5, 32]} />
             <meshStandardMaterial color="#8b6842" roughness={0.8} />
           </mesh>
 
           <mesh position={[centerX, 0.52, centerZ]} castShadow>
-            <cylinderGeometry
-              args={[1.65 * platformScale, 1.65 * platformScale, 0.08, 32]}
-            />
+            <cylinderGeometry args={[1.65, 1.65, 0.08, 32]} />
             <meshStandardMaterial color="#d4ad72" roughness={0.65} />
           </mesh>
         </>
@@ -343,8 +302,8 @@ export default function SideExhibits() {
         centerX={-30}
         title="TRIPPI TROPPI"
         subtitle="BRAINROT EXHIBIT"
+        danger={2}
         platform
-        floorSurface="swamp"
       >
         <Float
           speed={0.8}
@@ -359,6 +318,7 @@ export default function SideExhibits() {
         centerX={30}
         title="LIRILI LARILA"
         subtitle="BRAINROT EXHIBIT"
+        danger={2}
       >
         <LiriliLarilaModel />
       </ExhibitEnclosure>
