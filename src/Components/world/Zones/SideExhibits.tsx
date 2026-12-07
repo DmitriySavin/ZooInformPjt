@@ -1,12 +1,18 @@
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import { Float, Text } from "@react-three/drei";
 import LiriliLarilaModel from "../../ui/CharactersModel/LiriliLarilaModel";
 import TrippiTroppiModel from "../../ui/CharactersModel/TrippiTroppiModel";
 import DangerStars from "../DangerStars";
+import OceanWaveSurface from "./OceanWaveSurface";
+import PuddledMudSurface from "./PuddledMudSurface";
 
 const wood = "#69452d";
 const darkWood = "#382719";
 const exhibitZ = 30;
+const poolSize = 11.4;
+const poolRimWidth = 0.35;
+const poolWaterSize = poolSize - poolRimWidth * 2;
 
 function FencePost({
   position,
@@ -68,6 +74,44 @@ function Lamp({
   );
 }
 
+function PoolBorder({
+  centerX,
+  centerZ,
+}: {
+  centerX: number;
+  centerZ: number;
+}) {
+  const rimOffset = (poolSize - poolRimWidth) / 2;
+  const sideLength = poolSize - poolRimWidth * 2;
+
+  return (
+    <>
+      {[-1, 1].map((direction) => (
+        <mesh
+          key={`z-${direction}`}
+          position={[centerX, 0.18, centerZ + direction * rimOffset]}
+          receiveShadow
+          castShadow
+        >
+          <boxGeometry args={[poolSize, 0.3, poolRimWidth]} />
+          <meshStandardMaterial color="#879391" roughness={0.85} />
+        </mesh>
+      ))}
+      {[-1, 1].map((direction) => (
+        <mesh
+          key={`x-${direction}`}
+          position={[centerX + direction * rimOffset, 0.18, centerZ]}
+          receiveShadow
+          castShadow
+        >
+          <boxGeometry args={[poolRimWidth, 0.3, sideLength]} />
+          <meshStandardMaterial color="#879391" roughness={0.85} />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
 export function ExhibitEnclosure({
   centerX,
   centerZ = exhibitZ,
@@ -76,6 +120,8 @@ export function ExhibitEnclosure({
   subtitle,
   danger = 2,
   platform = false,
+  platformScale = 1,
+  floorSurface = "grass",
   children,
 }: {
   centerX: number;
@@ -85,6 +131,8 @@ export function ExhibitEnclosure({
   subtitle: string;
   danger?: number;
   platform?: boolean;
+  platformScale?: number;
+  floorSurface?: "grass" | "ocean" | "mud";
   children?: ReactNode;
 }) {
   const entranceZ = centerZ - 6;
@@ -98,14 +146,51 @@ export function ExhibitEnclosure({
 
   return (
     <group>
-      <mesh
-        rotation={[-Math.PI / 2, 0, 0]}
-        position={[centerX, 0.025, centerZ]}
-        receiveShadow
-      >
-        <planeGeometry args={[12, 12]} />
-        <meshStandardMaterial color="#657b49" roughness={1} />
-      </mesh>
+      {floorSurface === "ocean" ? (
+        <>
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[centerX, 0.035, centerZ]}
+            receiveShadow
+          >
+            <planeGeometry args={[poolWaterSize, poolWaterSize]} />
+            <meshStandardMaterial
+              color="#174b5a"
+              metalness={0.25}
+              roughness={0.3}
+            />
+          </mesh>
+          <OceanWaveSurface
+            position={[centerX, 0.055, centerZ]}
+            size={poolWaterSize}
+          />
+          <PoolBorder centerX={centerX} centerZ={centerZ} />
+        </>
+      ) : floorSurface === "mud" ? (
+        <Suspense
+          fallback={
+            <mesh
+              rotation={[-Math.PI / 2, 0, 0]}
+              position={[centerX, 0.025, centerZ]}
+              receiveShadow
+            >
+              <planeGeometry args={[12, 12]} />
+              <meshStandardMaterial color="#657b49" roughness={1} />
+            </mesh>
+          }
+        >
+          <PuddledMudSurface position={[centerX, 0.035, centerZ]} />
+        </Suspense>
+      ) : (
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[centerX, 0.025, centerZ]}
+          receiveShadow
+        >
+          <planeGeometry args={[12, 12]} />
+          <meshStandardMaterial color="#657b49" roughness={1} />
+        </mesh>
+      )}
 
       {[-6, -3, 0, 3, 6].map((offset) => (
         <group key={`end-${offset}`}>
@@ -248,12 +333,16 @@ export function ExhibitEnclosure({
       {platform && (
         <>
           <mesh position={[centerX, 0.25, centerZ]} castShadow>
-            <cylinderGeometry args={[1.8, 2.1, 0.5, 32]} />
+            <cylinderGeometry
+              args={[1.8 * platformScale, 2.1 * platformScale, 0.5, 32]}
+            />
             <meshStandardMaterial color="#8b6842" roughness={0.8} />
           </mesh>
 
           <mesh position={[centerX, 0.52, centerZ]} castShadow>
-            <cylinderGeometry args={[1.65, 1.65, 0.08, 32]} />
+            <cylinderGeometry
+              args={[1.65 * platformScale, 1.65 * platformScale, 0.08, 32]}
+            />
             <meshStandardMaterial color="#d4ad72" roughness={0.65} />
           </mesh>
         </>
@@ -304,6 +393,7 @@ export default function SideExhibits() {
         subtitle="BRAINROT EXHIBIT"
         danger={2}
         platform
+        floorSurface="mud"
       >
         <Float
           speed={0.8}

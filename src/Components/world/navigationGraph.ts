@@ -195,7 +195,7 @@ export const QUICK_TRAVEL_DESTINATIONS = [
     id: "lirili-larila",
     label: "Lirili Larila",
     nodeId: getId(30, 20),
-    yaw: -Math.PI / 2,
+    yaw: Math.PI,
   },
   {
     id: "chimpanzini",
@@ -217,7 +217,7 @@ export const QUICK_TRAVEL_DESTINATIONS = [
   },
   {
     id: "coming-soon",
-    label: "Coming Soon",
+    label: "Glorbo Fruttodrillo",
     nodeId: getId(30, -9),
     yaw: Math.PI,
   },
