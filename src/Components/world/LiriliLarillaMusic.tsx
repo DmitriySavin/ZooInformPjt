@@ -1,13 +1,24 @@
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
+import type { RefObject } from "react";
+import type { Group } from "three";
+import { MUSIC_VOLUME_SCALE } from "./musicSettings";
 
-interface ProximityMusicProps {
+interface ProximityMusicOptions {
   src: string;
-  center: [number, number];
   label: string;
+  fullVolumeRadius?: number;
+  audibleRadius?: number;
 }
 
-export default function ProximityMusic({ src, center, label }: ProximityMusicProps) {
+type ProximityMusicProps = ProximityMusicOptions &
+  (
+    | { center: [number, number]; targetRef?: never }
+    | { center?: never; targetRef: RefObject<Group | null> }
+  );
+
+export default function ProximityMusic(props: ProximityMusicProps) {
+  const { src, label } = props;
   const { camera } = useThree();
   const musicRef = useRef<HTMLAudioElement | null>(null);
 
@@ -47,13 +58,26 @@ export default function ProximityMusic({ src, center, label }: ProximityMusicPro
     const music = musicRef.current;
     if (!music) return;
 
-    const distance = Math.hypot(
-      camera.position.x - center[0],
-      camera.position.z - center[1]
-    );
-    const fullVolumeRadius = 8;
-    const audibleRadius = 19;
-    const maxVolume = 0.65;
+    let distance = Number.POSITIVE_INFINITY;
+    if (props.targetRef) {
+      const target = props.targetRef.current;
+      if (target) {
+        distance = camera.position.distanceTo(target.position);
+      }
+    } else {
+      const center = props.center;
+      if (!center) {
+        throw new Error("ProximityMusic requires a center or targetRef.");
+      }
+      distance = Math.hypot(
+        camera.position.x - center[0],
+        camera.position.z - center[1]
+      );
+    }
+
+    const fullVolumeRadius = props.fullVolumeRadius ?? 5;
+    const audibleRadius = props.audibleRadius ?? 12;
+    const maxVolume = 0.65 * MUSIC_VOLUME_SCALE;
     const fadeProgress = Math.max(
       0,
       Math.min(1, (audibleRadius - distance) / (audibleRadius - fullVolumeRadius))

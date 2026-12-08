@@ -2,6 +2,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { CatmullRomCurve3, Group, Vector3 } from "three";
+import ProximityMusic from "./LiriliLarillaMusic";
 
 const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/bombardino-crocodilo.glb`;
 const FLIGHT_ALTITUDE = 11;
@@ -58,6 +59,13 @@ export default function BombardiroFlight() {
           position={[0, 0, -MODEL_CENTER_Y]}
         />
       </group>
+      <ProximityMusic
+        src="/bombardiro-flyby.mp3"
+        targetRef={flightGroup}
+        label="Bombardiro flyby"
+        fullVolumeRadius={8}
+        audibleRadius={15}
+      />
     </group>
   );
 }
