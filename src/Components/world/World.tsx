@@ -159,9 +159,24 @@ export default function World({
         label="Trippi Troppi"
       />
       <ProximityMusic
-        src="/sahur-theme.mp3"
+        src="/sahur-treachery.m4a"
         center={[-12, 30]}
         label="Tung Tung Sahur"
+      />
+      <ProximityMusic
+        src="/boneca-jumper.mp3"
+        center={[-30, -30]}
+        label="Boneca Ambalabu"
+      />
+      <ProximityMusic
+        src="/chimpanzini-monkey.mp3"
+        center={[-12, -30]}
+        label="Chimpanzini"
+      />
+      <ProximityMusic
+        src="/balerino-swan-dance.mp3"
+        center={[12, -30]}
+        label="Balerino"
       />
 
       <PlayerPositionReporter
