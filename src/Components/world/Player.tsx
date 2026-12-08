@@ -9,6 +9,7 @@ import {
   START_NODE_ID,
   type TravelRequest,
 } from "./navigationGraph";
+import { MUSIC_VOLUME_SCALE } from "./musicSettings";
 
 const CAMERA_HEIGHT = 2;
 const LOOK_SENSITIVITY = 0.004;
@@ -251,7 +252,8 @@ export default function Player({ travelRequest }: PlayerProps) {
     const music = new Audio("/bleach-sad-song.mp3");
     music.loop = true;
     music.preload = "auto";
-    const targetVolume = 0.65;
+    const targetVolume = 0.65 * MUSIC_VOLUME_SCALE;
+    const fadeInStartVolume = 0.08 * MUSIC_VOLUME_SCALE;
     music.volume = targetVolume;
     music.load();
     let fadeFrame: number | null = null;
@@ -281,7 +283,7 @@ export default function Player({ travelRequest }: PlayerProps) {
         pitch.current = 0;
         // Keep the initial level above zero so browsers start the media
         // immediately, then fade smoothly up to the normal volume.
-        music.volume = 0.08;
+        music.volume = fadeInStartVolume;
         void music.play().catch((error: unknown) => {
           console.error("Could not play the Bleach piano music:", error);
           music.volume = targetVolume;
@@ -293,7 +295,8 @@ export default function Player({ travelRequest }: PlayerProps) {
             return;
           }
           const progress = Math.min((now - fadeStartedAt) / 1800, 1);
-          music.volume = 0.08 + (targetVolume - 0.08) * progress;
+          music.volume =
+            fadeInStartVolume + (targetVolume - fadeInStartVolume) * progress;
           if (progress < 1) fadeFrame = requestAnimationFrame(fadeIn);
           else fadeFrame = null;
         };
