@@ -69,7 +69,11 @@ function createPositions(
 
       const onNorthExhibitApproach =
         (Math.abs(x + 30) < 2.5 + radius || Math.abs(x - 30) < 2.5 + radius) &&
-        z > -18 - radius && z < -8 + radius;
+        z > -24.5 - radius && z < -14.5 + radius;
+
+      const onMidExhibitApproach =
+        (Math.abs(x + 30) < 2.5 + radius || Math.abs(x - 30) < 2.5 + radius) &&
+        z > -15.5 - radius && z < -5.5 + radius;
 
       // Tralalero.
       const tralalero =
@@ -138,6 +142,7 @@ function createPositions(
         onTrippiTroppiPath ||
         onComingSoonPath ||
         onNorthExhibitApproach ||
+        onMidExhibitApproach ||
         tralalero ||
         desert ||
         sahur ||

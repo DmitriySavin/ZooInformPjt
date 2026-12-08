@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Shape, ShapeGeometry, Vector3 } from "three";
+import { Text } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
 
 import {
@@ -13,6 +14,9 @@ const CAMERA_HEIGHT = 2;
 const LOOK_SENSITIVITY = 0.004;
 const MAX_PITCH = Math.PI / 2.25;
 const MOVE_SPEED = 4.5;
+const STOOL_POSITION = new Vector3(0, 0, 47.2);
+const SEATED_CAMERA_POSITION = new Vector3(0, 1.35, 47.05);
+const SEAT_INTERACTION_DISTANCE = 4;
 const HIDDEN_ARROW_DIRECTIONS = new Set([
   "node_-5_-30->node_-15_-30",
   "node_5_-30->node_15_-30",
@@ -126,6 +130,10 @@ export default function Player({ travelRequest }: PlayerProps) {
 
   const yaw = useRef(0);
   const pitch = useRef(0);
+  const seated = useRef(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [nearSeat, setNearSeat] = useState(false);
+  const [isSeated, setIsSeated] = useState(false);
 
   const dragging = useRef(false);
   const previousMouse = useRef({ x: 0, y: 0 });
@@ -239,7 +247,103 @@ export default function Player({ travelRequest }: PlayerProps) {
     };
   }, [gl]);
 
+  useEffect(() => {
+    const music = new Audio("/bleach-sad-song.mp3");
+    music.loop = true;
+    music.preload = "auto";
+    const targetVolume = 0.65;
+    music.volume = targetVolume;
+    music.load();
+    let fadeFrame: number | null = null;
+    let fadeOutPosition: number | null = null;
+    audio.current = music;
+
+    const handleSeatKey = (event: KeyboardEvent) => {
+      if (event.code !== "KeyE" || event.repeat) return;
+      if (event.target instanceof HTMLElement && event.target.isContentEditable) return;
+      if (!seated.current && camera.position.distanceTo(STOOL_POSITION) > SEAT_INTERACTION_DISTANCE) return;
+
+      event.preventDefault();
+      seated.current = !seated.current;
+      setIsSeated(seated.current);
+
+      if (seated.current) {
+        if (fadeFrame !== null) cancelAnimationFrame(fadeFrame);
+        fadeFrame = null;
+        if (fadeOutPosition !== null) {
+          music.pause();
+          music.currentTime = fadeOutPosition;
+          fadeOutPosition = null;
+        }
+        pendingNodeId.current = null;
+        targetPosition.current.copy(SEATED_CAMERA_POSITION);
+        yaw.current = Math.PI;
+        pitch.current = 0;
+        // Keep the initial level above zero so browsers start the media
+        // immediately, then fade smoothly up to the normal volume.
+        music.volume = 0.08;
+        void music.play().catch((error: unknown) => {
+          console.error("Could not play the Bleach piano music:", error);
+          music.volume = targetVolume;
+        });
+        const fadeStartedAt = performance.now();
+        const fadeIn = (now: number) => {
+          if (!seated.current) {
+            fadeFrame = null;
+            return;
+          }
+          const progress = Math.min((now - fadeStartedAt) / 1800, 1);
+          music.volume = 0.08 + (targetVolume - 0.08) * progress;
+          if (progress < 1) fadeFrame = requestAnimationFrame(fadeIn);
+          else fadeFrame = null;
+        };
+        fadeFrame = requestAnimationFrame(fadeIn);
+      } else {
+        targetPosition.current.set(currentNode.x, CAMERA_HEIGHT, currentNode.z);
+        yaw.current = 0;
+        pitch.current = 0;
+        if (fadeFrame !== null) cancelAnimationFrame(fadeFrame);
+        fadeOutPosition = music.currentTime;
+        const fadeOutStartedAt = performance.now();
+        const fadeOutStartingVolume = music.volume;
+        const fadeOut = (now: number) => {
+          const progress = Math.min((now - fadeOutStartedAt) / 900, 1);
+          music.volume = fadeOutStartingVolume * (1 - progress);
+          if (progress < 1) {
+            fadeFrame = requestAnimationFrame(fadeOut);
+            return;
+          }
+
+          music.pause();
+          if (fadeOutPosition !== null) music.currentTime = fadeOutPosition;
+          fadeOutPosition = null;
+          music.volume = targetVolume;
+          fadeFrame = null;
+        };
+        fadeFrame = requestAnimationFrame(fadeOut);
+      }
+    };
+
+    window.addEventListener("keydown", handleSeatKey);
+    return () => {
+      window.removeEventListener("keydown", handleSeatKey);
+      if (fadeFrame !== null) cancelAnimationFrame(fadeFrame);
+      music.pause();
+      audio.current = null;
+    };
+  }, [camera, currentNode]);
+
   useFrame((_, delta) => {
+    const isNearSeat = camera.position.distanceTo(STOOL_POSITION) <= SEAT_INTERACTION_DISTANCE;
+    setNearSeat((wasNear) => wasNear === isNearSeat ? wasNear : isNearSeat);
+
+    if (seated.current) {
+      camera.position.copy(SEATED_CAMERA_POSITION);
+      camera.rotation.order = "YXZ";
+      camera.rotation.set(pitch.current, yaw.current, 0);
+      return;
+    }
+
     const smoothness =
       1 - Math.exp(-MOVE_SPEED * Math.min(delta, 0.05));
 
@@ -277,7 +381,25 @@ export default function Player({ travelRequest }: PlayerProps) {
 
   return (
     <group>
-      {currentNode.neighbors
+      <group>
+        {/* Stool faces Cavallo Virtuoso, which is the piano brainrot. */}
+        <mesh position={[0, 0.48, 47.2]} castShadow>
+          <boxGeometry args={[1.4, 0.2, 1.05]} />
+          <meshStandardMaterial color="#51352b" roughness={0.8} />
+        </mesh>
+        {[[-0.53, -0.4], [0.53, -0.4], [-0.53, 0.4], [0.53, 0.4]].map(([x, z], index) => (
+          <mesh key={index} position={[x, 0.23, 47.2 + z]} castShadow>
+            <cylinderGeometry args={[0.055, 0.065, 0.46, 8]} />
+            <meshStandardMaterial color="#38241d" />
+          </mesh>
+        ))}
+        {nearSeat && (
+          <Text position={[0, 2.05, 48.3]} rotation={[0, Math.PI, 0]} fontSize={0.1} color="#ffffff" anchorX="center" anchorY="middle" outlineWidth={0.008} outlineColor="#211c25">
+            {seated.current ? "E — встать" : "E — сесть и слушать"}
+          </Text>
+        )}
+      </group>
+      {!isSeated && currentNode.neighbors
         .filter(
           (neighborId) =>
             !HIDDEN_ARROW_DIRECTIONS.has(

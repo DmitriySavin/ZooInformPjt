@@ -220,6 +220,28 @@ export default function Paths() {
       ))}
 
       {/* Короткие ответвления идут между вольерами шимпанзини и балерино. */}
+      {/* Direct approaches to the Cappuccino and Glorbo exhibits */}
+      {[-30, 30].map((x) => (
+        <group key={`mid-exhibit-approach-${x}`}>
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[x, 0.005, -10.5]}
+            receiveShadow
+          >
+            <planeGeometry args={[5.6, 9]} />
+            <meshStandardMaterial color="#88775d" roughness={1} />
+          </mesh>
+          <mesh
+            rotation={[-Math.PI / 2, 0, 0]}
+            position={[x, 0.018, -10.5]}
+            receiveShadow
+          >
+            <planeGeometry args={[5, 9]} />
+            <meshStandardMaterial color="#b9a27d" roughness={1} />
+          </mesh>
+        </group>
+      ))}
+
       {[-1, 1].map((side) => (
         <mesh
           key={`north-center-entry-${side}`}

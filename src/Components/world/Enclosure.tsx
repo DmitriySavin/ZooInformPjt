@@ -166,7 +166,7 @@ function Entrance() {
           anchorX="center"
           anchorY="middle"
         >
-          BRAINROT EXHIBIT
+          ТЫ ВИДЕЛ КАКИЕ...
         </Text>
         <DangerStars position={[-0.195, -0.34, 0]} rotation={[0, -Math.PI / 2, 0]} level={5} maxWidth={4.2} fontSize={0.12} />
       </group>

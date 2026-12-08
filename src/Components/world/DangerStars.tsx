@@ -13,9 +13,13 @@ export default function DangerStars({
   maxWidth?: number;
   fontSize?: number;
 }) {
-  const stars = `${String.fromCharCode(9733).repeat(level)}${String.fromCharCode(9734).repeat(5 - level)}`;
+  const totalStars = Math.max(5, level);
+  const filledStars = Math.max(0, Math.min(totalStars, Math.floor(level)));
+  const stars = `${String.fromCharCode(9733).repeat(filledStars)}${String.fromCharCode(9734).repeat(totalStars - filledStars)}`;
+  const color = level >= 7 ? "#f04444" : "#ffd05a";
+
   return (
-    <Text position={position} rotation={rotation} fontSize={fontSize} maxWidth={maxWidth} color="#ffd05a" anchorX="center" anchorY="middle" outlineWidth={0.008} outlineColor="#382719" renderOrder={11}>
+    <Text position={position} rotation={rotation} fontSize={fontSize} maxWidth={maxWidth} color={color} anchorX="center" anchorY="middle" outlineWidth={0.008} outlineColor="#382719" renderOrder={11}>
       {`DANGER ${stars}`}
     </Text>
   );

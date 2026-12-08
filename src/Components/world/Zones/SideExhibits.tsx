@@ -441,8 +441,8 @@ export default function SideExhibits() {
       <ExhibitEnclosure
         centerX={30}
         title="LIRILI LARILA"
-        subtitle="BRAINROT EXHIBIT"
-        danger={2}
+        subtitle="BOSS • BRAINROT EXHIBIT"
+        danger={7}
       >
         <LiriliLarilaModel />
       </ExhibitEnclosure>
