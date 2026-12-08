@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Mesh, Vector3 } from "three";
 
-const MODEL_PATH = "/models/characters/glorbo-fruttodrillo.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/glorbo-fruttodrillo.glb`;
 const MODEL_MAX_DIMENSION = 4.3;
 
 export default function GlorboFruttodrilloModel() {

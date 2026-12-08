@@ -248,7 +248,7 @@ export default function Player({ travelRequest }: PlayerProps) {
   }, [gl]);
 
   useEffect(() => {
-    const music = new Audio("/bleach-sad-song.mp3");
+    const music = new Audio(`${import.meta.env.BASE_URL}bleach-sad-song.mp3`);
     music.loop = true;
     music.preload = "auto";
     const targetVolume = 0.65;

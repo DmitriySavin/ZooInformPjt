@@ -12,7 +12,7 @@ export default function ProximityMusic({ src, center, label }: ProximityMusicPro
   const musicRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    const music = new Audio(src);
+    const music = new Audio(`${import.meta.env.BASE_URL}${src.replace(/^\/+/, "")}`);
     music.loop = true;
     music.preload = "auto";
     music.volume = 0;

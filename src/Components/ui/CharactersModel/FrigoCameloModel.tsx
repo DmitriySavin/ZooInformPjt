@@ -3,7 +3,7 @@ import { useGLTF } from "@react-three/drei";
 import { Box3, Vector3 } from "three";
 import { SkeletonUtils } from "three-stdlib";
 
-const MODEL_PATH = "/models/characters/frigo-camelo.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/frigo-camelo.glb`;
 const MODEL_MAX_DIMENSION = 3.2;
 
 export default function FrigoCameloModel() {

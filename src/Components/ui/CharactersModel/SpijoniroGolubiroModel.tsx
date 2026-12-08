@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Mesh, Vector3 } from "three";
 
-const MODEL_PATH = "/models/characters/spijoniro-golubiro.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/spijoniro-golubiro.glb`;
 const MODEL_HEIGHT = 2.4;
 
 export default function SpijoniroGolubiroModel() {

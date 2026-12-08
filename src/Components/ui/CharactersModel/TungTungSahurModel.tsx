@@ -8,7 +8,7 @@ export default function TungTungSahurModel() {
   const group = useRef<Group>(null);
 
   const { scene, animations } = useGLTF(
-    "/models/tung-tung-sahur.glb"
+    `${import.meta.env.BASE_URL}models/tung-tung-sahur.glb`
   );
 
   const clonedScene = useMemo(
@@ -43,4 +43,4 @@ export default function TungTungSahurModel() {
   );
 }
 
-useGLTF.preload("/models/tung-tung-sahur.glb");
+useGLTF.preload(`${import.meta.env.BASE_URL}models/tung-tung-sahur.glb`);
