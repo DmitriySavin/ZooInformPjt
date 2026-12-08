@@ -9,9 +9,9 @@ import type {
 } from "three";
 
 const MODEL_PATHS = [
-  "/models/characters/brr-brr-patapim-breakdance-freezes.glb",
-  "/models/characters/brr-brr-patapim-gangnam-style.glb",
-  "/models/characters/brr-brr-patapim-rumba-dancing.glb",
+  `${import.meta.env.BASE_URL}models/characters/brr-brr-patapim-breakdance-freezes.glb`,
+  `${import.meta.env.BASE_URL}models/characters/brr-brr-patapim-gangnam-style.glb`,
+  `${import.meta.env.BASE_URL}models/characters/brr-brr-patapim-rumba-dancing.glb`,
 ] as const;
 
 const MODEL_SCALE = 1.15;

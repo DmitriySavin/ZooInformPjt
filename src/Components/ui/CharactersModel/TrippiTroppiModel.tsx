@@ -4,8 +4,7 @@ import { SkeletonUtils } from "three-stdlib";
 import { AnimationMixer, Box3, Vector3 } from "three";
 import type { Group } from "three";
 
-const MODEL_PATH =
-  "/models/characters/trippi-troppi-samba-dancing.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/trippi-troppi-samba-dancing.glb`;
 const MODEL_HEIGHT = 2.8;
 
 export default function TrippiTroppiModel() {

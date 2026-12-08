@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 
-const MODEL_PATH = "/models/environment/bombardiro-warning-sign.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/environment/bombardiro-warning-sign.glb`;
 
 interface BombardiroWarningSignProps {
   position?: [number, number, number];

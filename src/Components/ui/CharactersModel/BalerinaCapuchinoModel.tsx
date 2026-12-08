@@ -4,7 +4,7 @@ import { SkeletonUtils } from "three-stdlib";
 import { Box3, Vector3 } from "three";
 import type { Group } from "three";
 
-const MODEL_PATH = "/models/characters/balerina-capuchino.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/balerina-capuchino.glb`;
 const MODEL_SCALE = 1.15;
 
 export default function BalerinaCapuchinoModel() {

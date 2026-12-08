@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Vector3 } from "three";
 
-const MODEL_PATH = "/models/characters/chimpanzini-bananini.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/chimpanzini-bananini.glb`;
 const MODEL_SCALE = 1.15;
 
 export default function ChimpanziniBananiniModel() {

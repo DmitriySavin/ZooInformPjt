@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Vector3 } from "three";
 
-const MODEL_PATH = "/models/characters/lirili-larila.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/lirili-larila.glb`;
 const MODEL_MAX_DIMENSION = 13;
 
 export default function LiriliLarilaModel() {

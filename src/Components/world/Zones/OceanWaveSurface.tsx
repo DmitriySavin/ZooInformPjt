@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useAnimations, useGLTF } from "@react-three/drei";
 import { Box3, Group, Mesh, Vector3 } from "three";
 
-const MODEL_PATH = "/models/environment/ocean-wave.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/environment/ocean-wave.glb`;
 const FLOOR_SIZE = 12;
 const WAVE_HEIGHT_SCALE = 1;
 

@@ -4,7 +4,7 @@ import { Box3, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import type { Material } from "three";
 import { SkeletonUtils } from "three-stdlib";
 
-const MODEL_PATH = "/models/characters/cavallo-virtuoso.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/cavallo-virtuoso.glb`;
 const MODEL_MAX_DIMENSION = 3.4;
 
 function brightenMaterial(material: Material) {

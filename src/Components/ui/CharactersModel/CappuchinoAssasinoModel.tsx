@@ -3,7 +3,7 @@ import { useGLTF } from "@react-three/drei";
 import { Box3, Vector3 } from "three";
 import { SkeletonUtils } from "three-stdlib";
 
-const MODEL_PATH = "/models/characters/cappuchino-assasino.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/cappuchino-assasino.glb`;
 
 export default function CappuchinoAssasinoModel() {
   const { scene } = useGLTF(MODEL_PATH);

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 import { Box3, Mesh, Vector3 } from "three";
 
-const MODEL_PATH = "/models/environment/puddled-mud-with-moss.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/environment/puddled-mud-with-moss.glb`;
 const FLOOR_SIZE = 12;
 const HEIGHT_SCALE = 0.04;
 

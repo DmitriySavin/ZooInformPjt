@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import { CatmullRomCurve3, Group, Vector3 } from "three";
 
-const MODEL_PATH = "/models/characters/bombardino-crocodilo.glb";
+const MODEL_PATH = `${import.meta.env.BASE_URL}models/characters/bombardino-crocodilo.glb`;
 const FLIGHT_ALTITUDE = 11;
 const FLIGHT_SPEED = 3;
 const MODEL_CENTER_Y = 6.95;
