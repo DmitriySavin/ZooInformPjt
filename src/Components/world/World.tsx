@@ -9,6 +9,7 @@ import {
 import { Sky } from "@react-three/drei";
 
 import Player from "./Player";
+import ProximityMusic from "./LiriliLarillaMusic";
 import Paths from "./Paths";
 import Enclosure from "./Enclosure";
 import DesertEnclosure from "./DesertEnclosure";
@@ -142,6 +143,26 @@ export default function World({
       <BombardiroFlight />
 
       <Player travelRequest={travelRequest} />
+      <ProximityMusic
+        src="/lirili-precipice-theme.mp3"
+        center={[30, 30]}
+        label="Lirili Larilla"
+      />
+      <ProximityMusic
+        src="/patapim-theme.mp3"
+        center={[-12, 0]}
+        label="Brr Brr Patapim"
+      />
+      <ProximityMusic
+        src="/trippi-troppi-theme.mp3"
+        center={[-30, 30]}
+        label="Trippi Troppi"
+      />
+      <ProximityMusic
+        src="/sahur-theme.mp3"
+        center={[-12, 30]}
+        label="Tung Tung Sahur"
+      />
 
       <PlayerPositionReporter
         onPositionChange={onPlayerPositionChange}
